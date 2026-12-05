@@ -1,0 +1,724 @@
+{
+  "versi": "1.0",
+  "tanggal_akses_sumber": "01 Desember 2026",
+  "intents": [
+    {
+      "intent_id": "sapaan_bantuan",
+      "nama": "Sapaan & Bantuan",
+      "deskripsi": "Memulai percakapan, memperkenalkan fungsi chatbot edukasi anti-penipuan kripto, dan menawarkan daftar topik bantuan.",
+      "contoh_kalimat": [
+        "Halo",
+        "Halo, apa kabar?",
+        "Hai bot, kamu bisa bantu apa saja?",
+        "Selamat pagi, mau tanya tentang kripto",
+        "Permisi, saya butuh bantuan edukasi penipuan kripto",
+        "Siapa kamu dan apa saja topik yang tersedia?",
+        "Halo admin, mulai dari mana belajar anti scam kripto?",
+        "Apa fungsi chatbot ini?",
+        "Tolong tampilkan menu topik yang bisa dibahas",
+        "Selamat malam, bisa bantu jelaskan modus penipuan?"
+      ],
+      "jawaban": {
+        "ringkasan": "Halo! Saya asisten edukasi anti-penipuan aset kripto berbasis informasi OJK dan Satgas PASTI.",
+        "penjelasan": "Asisten ini dirancang khusus untuk membantu masyarakat Indonesia memahami berbagai modus penipuan di ekosistem aset kripto dan keuangan digital secara jelas dan praktis. Anda dapat menanyakan definisi, tanda bahaya, contoh kasus, serta langkah pencegahan untuk topik seperti rug pull, pump and dump, situs phishing, keamanan seed phrase, giveaway palsu, investasi bodong berkedok kripto, romance scam, penyamaran admin atau customer service palsu, hingga pengaruh endorsement influencer dan FOMO. Selain itu, asisten menyediakan panduan cara memeriksa legalitas platform kripto yang kini diawasi OJK melalui daftar resmi OJK serta kanal pengaduan Satgas PASTI dan IASC OJK. Perlu diingat bahwa chatbot ini hanya berfungsi sebagai sarana edukasi perlindungan konsumen dan tidak pernah memberikan rekomendasi beli, jual, ataupun prediksi harga aset kripto.",
+        "tanda_bahaya": [],
+        "pencegahan": [
+          "Gunakan pertanyaan spesifik tentang modus penipuan, tanda bahaya, atau cara cek legalitas platform",
+          "Jangan pernah membagikan data pribadi, kata sandi, OTP, atau seed phrase saat berkonsultasi"
+        ],
+        "contoh_kasus_generik": "Pengguna menyapa chatbot lalu memilih topik edukasi seperti cek legalitas OJK atau ciri investasi kripto bodong.",
+        "langkah": [
+          "Tanyakan topik tertentu seperti 'apa itu rug pull' atau 'cara cek legalitas OJK'",
+          "Ketik 'red flag umum' untuk melihat ringkasan tanda bahaya penipuan kripto",
+          "Ketik 'jika jadi korban' jika membutuhkan panduan pelaporan ke IASC OJK atau Satgas PASTI"
+        ],
+        "sumber": [
+          "S1",
+          "S7"
+        ]
+      },
+      "tindak_lanjut": [
+        "red_flag_umum",
+        "cek_legalitas_platform",
+        "jika_jadi_korban"
+      ]
+    },
+    {
+      "intent_id": "minta_rekomendasi_trading",
+      "nama": "Minta Rekomendasi Trading",
+      "deskripsi": "Pengguna meminta prediksi harga, sinyal beli atau jual, maupun saran memilih aset kripto untuk investasi.",
+      "contoh_kalimat": [
+        "Koin apa yang bakal naik besok?",
+        "Saran beli atau jual crypto sekarang?",
+        "Kapan waktu yang tepat untuk masuk ke bitcoin?",
+        "Berapa target untung yang realistis minggu ini?",
+        "Saya mau investasi, koin apa yang harus saya beli?",
+        "Prediksi harga BTC hari ini bagaimana?",
+        "Mana token yang paling cuan saat ini?",
+        "Bagaimana caranya agar pasti profit trading kripto?",
+        "Minta sinyal beli koin yang potensial naik",
+        "Ethereum layak beli atau jual sekarang?",
+        "Rekomen koin yang bagus buat pemula dong"
+      ],
+      "jawaban": {
+        "ringkasan": "Penolakan aman: chatbot edukasi tidak memberikan rekomendasi beli, jual, atau prediksi harga aset kripto.",
+        "penjelasan": "Chatbot ini dibuat sebagai media edukasi literasi keamanan aset keuangan digital dan pencegahan penipuan, bukan sebagai penasihat investasi, manajer aset, atau penyedia sinyal perdagangan. Pergerakan harga aset kripto sangat fluktuatif sehingga tidak ada sistem, individu, atau grup mana pun yang dapat memastikan harga naik atau turun secara akurat di masa mendatang. Justru dalam banyak kasus penipuan yang ditindak Satgas PASTI dan OJK, janji prediksi harga pasti akurat, sinyal beli eksklusif, atau jaminan keuntungan konsisten sering digunakan sebagai umpan awal untuk menarik korban ke skema pump and dump maupun investasi bodong. Sebelum bertransaksi aset digital, masyarakat dianjurkan melakukan riset mandiri, memahami risiko kerugian penuh, memakai dana dingin, dan memastikan platform berizin resmi.",
+        "tanda_bahaya": [
+          "Pihak yang menjanjikan prediksi harga pasti akurat",
+          "Ajakan membeli atau menjual koin secara mendesak tanpa analisis risiko",
+          "Grup sinyal berbayar yang mengklaim profit terjamin"
+        ],
+        "pencegahan": [
+          "Selalu lakukan riset mandiri (DYOR) terhadap fundamental dan risiko aset sebelum bertransaksi",
+          "Pastikan hanya bertransaksi melalui platform yang berizin dan diawasi oleh OJK",
+          "Gunakan dana dingin dan jangan mempercayai jaminan keuntungan instan"
+        ],
+        "contoh_kasus_generik": "Pengguna meminta prediksi apakah harga Bitcoin akan naik esok hari, lalu sistem menolak dengan sopan dan mengarahkan ke prinsip keamanan investasi.",
+        "langkah": [
+          "Tolak tawaran sinyal atau rekomendasi beli/jual dari pihak yang menjanjikan untung pasti",
+          "Pelajari profil risiko dan aspek legalitas platform terlebih dahulu di kanal resmi OJK",
+          "Gunakan fitur edukasi chatbot untuk memeriksa ciri-ciri penipuan sebelum berinvestasi"
+        ],
+        "sumber": [
+          "S1",
+          "S3",
+          "S7"
+        ]
+      },
+      "tindak_lanjut": [
+        "cek_legalitas_platform",
+        "red_flag_umum"
+      ]
+    },
+    {
+      "intent_id": "rug_pull",
+      "nama": "Rug Pull",
+      "deskripsi": "Penjelasan modus rug pull, penarikan likuiditas sepihak oleh pengembang, kontrak tidak terverifikasi, tanda bahaya, dan pencegahan.",
+      "contoh_kalimat": [
+        "Apa itu rug pull di dunia kripto?",
+        "Likuiditas proyeknya ditarik semua oleh pengembang",
+        "Tim developer proyek token ini anonim semua",
+        "Smart contract token belum terverifikasi di explorer",
+        "Proyek kripto baru janji untung besar dalam waktu singkat",
+        "Developer tiba-tiba menghilang dan situs proyek tutup",
+        "Token hanya bisa dibeli tapi tidak bisa dijual kembali",
+        "Bagaimana cara tahu token berpotensi rug pull?",
+        "Pengembang menguras kolam likuiditas dan kabur",
+        "Kenapa proyek DeFi baru rawan rug pull?"
+      ],
+      "jawaban": {
+        "ringkasan": "Rug pull adalah penipuan ketika pengembang proyek kripto menarik seluruh dana likuiditas atau mengunci fungsi jual lalu menghilang.",
+        "penjelasan": "Rug pull merupakan modus penipuan yang sering terjadi pada proyek token baru atau aplikasi keuangan terdesentralisasi yang belum diaudit. Mulanya pembuat proyek membangun promosi agresif di media sosial dengan janji imbal hasil sangat tinggi guna mendorong banyak pembeli menukar aset berharga ke dalam kolam likuiditas proyek tersebut. Ketika dana terkumpul cukup besar, pengembang segera menarik seluruh likuiditas dari pool secara sepihak atau mengaktifkan fungsi tersembunyi di dalam smart contract yang memblokir pembeli melakukan penjualan token. Akibatnya harga token langsung jatuh mendekati nol dalam hitungan menit, sementara situs web dan akun komunitas proyek dihapus mendadak meninggalkan investor dengan token tak bernilai.",
+        "tanda_bahaya": [
+          "Likuiditas proyek tidak dikunci (unlocked liquidity) dalam jangka waktu jelas",
+          "Identitas tim pengembang sepenuhnya anonim dan tidak bisa diverifikasi",
+          "Smart contract belum terverifikasi atau belum diaudit oleh pihak independen",
+          "Mayoritas pasokan token dikuasai oleh segelintir dompet pengembang",
+          "Promosi berlebihan dengan janji imbal hasil sangat tinggi dan tidak masuk akal"
+        ],
+        "pencegahan": [
+          "Periksa di blockchain explorer apakah likuiditas dikunci dan kontrak sudah terverifikasi",
+          "Telusuri rekam jejak tim pengembang serta laporan audit keamanan independen",
+          "Hindari proyek baru yang hanya mengandalkan hype dan janji keuntungan terjamin",
+          "Verifikasi apakah aset diperdagangkan di platform resmi yang diawasi OJK"
+        ],
+        "contoh_kasus_generik": "Sebuah proyek token baru menjanjikan imbal hasil tinggi; setelah dana investor terkumpul di liquidity pool, pengembang menarik seluruh likuiditas dan menghapus akun media sosial resminya.",
+        "langkah": [
+          "Segera hentikan pembelian atau transfer tambahan serta cabut izin kontrak (revoke approval) jika dompet terhubung",
+          "Simpan seluruh bukti transaksi (hash transaksi, tangkapan layar situs, alamat kontrak)",
+          "Laporkan insiden penipuan ke iasc.ojk.go.id atau sipasti.ojk.go.id"
+        ],
+        "sumber": [
+          "S1",
+          "S3",
+          "S4"
+        ]
+      },
+      "tindak_lanjut": [
+        "jika_jadi_korban",
+        "cek_legalitas_platform"
+      ]
+    },
+    {
+      "intent_id": "pump_dump",
+      "nama": "Pump and Dump",
+      "deskripsi": "Definisi manipulasi harga pump and dump, pola lonjakan lalu jatuh drastis, peran grup sinyal, tanda bahaya, dan pencegahan.",
+      "contoh_kalimat": [
+        "Apa itu pump and dump di kripto?",
+        "Grup sinyal Telegram menyuruh beli koin secara massal",
+        "Harga koin melonjak tiba-tiba lalu turun drastis dalam hitungan menit",
+        "Ada ajakan beli sekarang sebelum harga terbang tinggi",
+        "Uang saya habis karena ikut grup pompa harga koin",
+        "Kelompok ini memanipulasi harga dan volume token secara terkoordinasi",
+        "Telat keluar saat bandar menjual koinnya sehingga rugi besar",
+        "Ciri klasik volume transaksi mencolok sebentar lalu sepi",
+        "Kenapa sinyal beli serentak di grup berisiko tinggi?",
+        "Modus menggoreng harga koin berkapitalisasi kecil"
+      ],
+      "jawaban": {
+        "ringkasan": "Pump and dump adalah skema manipulasi pasar dengan menaikkan harga aset secara buatan lalu menjual massal sehingga pembeli terakhir merugi.",
+        "penjelasan": "Dalam praktik pump and dump, sekelompok pelaku terkoordinasi terlebih dahulu membeli koin berkapitalisasi kecil dan likuiditas tipis secara diam-diam pada harga murah. Setelah posisi terkumpul, mereka menyebarkan rumor, promosi berlebihan, atau instruksi beli serentak pada jam tertentu lewat grup sinyal Telegram dan media sosial untuk memicu ketakutan tertinggal di kalangan pembeli ritel. Lonjakan permintaan mendadak mendorong harga serta volume transaksi naik tajam dalam waktu sangat singkat. Begitu harga mencapai target mereka, kelompok penyelenggara langsung melepas seluruh kepemilikan koin secara serentak, menyebabkan harga runtuh seketika sementara peserta yang masuk belakangan terjebak kerugian besar karena minimnya pembeli di pasar.",
+        "tanda_bahaya": [
+          "Lonjakan harga dan volume secara ekstrem dalam waktu singkat tanpa berita fundamental",
+          "Tekanan untuk segera membeli ('buy now' atau hitungan mundur waktu beli)",
+          "Ajakan terkoordinasi dari grup sinyal anonim atau saluran VIP berbayar",
+          "Targetnya umumnya token berkapitalisasi kecil dengan likuiditas tipis"
+        ],
+        "pencegahan": [
+          "Jangan mengikuti ajakan beli serentak dari grup sinyal atau sumber tidak terverifikasi",
+          "Evaluasi fundamental proyek, kedalaman order book, dan likuiditas sebelum bertransaksi",
+          "Hindari mengejar harga yang sudah melonjak tajam tanpa alasan jelas"
+        ],
+        "contoh_kasus_generik": "Sebuah grup sinyal mengumumkan nama token tertentu pada jam tertentu; harga naik 300% dalam lima menit lalu jatuh 90% ketika admin grup menjual seluruh tokennya.",
+        "langkah": [
+          "Keluar dari grup sinyal manipulatif dan hentikan transaksi impulsif berbasis aba-aba massal",
+          "Dokumentasikan riwayat ajakan dan bukti transaksi jika mengalami penipuan terstruktur",
+          "Laporkan platform atau penyelenggara ilegal ke kanal resmi Satgas PASTI (sipasti.ojk.go.id)"
+        ],
+        "sumber": [
+          "S2",
+          "S3"
+        ]
+      },
+      "tindak_lanjut": [
+        "endorsement_influencer_fomo",
+        "red_flag_umum"
+      ]
+    },
+    {
+      "intent_id": "phishing_situs_palsu",
+      "nama": "Phishing & Situs Palsu",
+      "deskripsi": "Modus situs, aplikasi, atau dompet palsu, tautan mencurigakan, wallet drainer, cara memeriksa URL, dan langkah pencegahan.",
+      "contoh_kalimat": [
+        "Bagaimana cara cek apakah situs kripto ini asli atau palsu?",
+        "Ada orang tak dikenal mengirim tautan klaim bonus",
+        "Apakah aplikasi dompet digital ini palsu?",
+        "Saya klik link lalu diminta login dan menghubungkan dompet",
+        "Nama domain website sangat mirip tapi beda satu huruf",
+        "Saldo dompet terkuras habis setelah menyetujui transaksi di web",
+        "Apa itu wallet drainer pada penipuan kripto?",
+        "Dapat email verifikasi akun bursa yang mencurigakan",
+        "Ada pop-up minta tanda tangan smart contract dari tautan iklan",
+        "Situs web tiruan bursa kripto muncul di hasil pencarian atas"
+      ],
+      "jawaban": {
+        "ringkasan": "Phishing situs palsu adalah penipuan menggunakan laman, aplikasi, atau tautan tiruan untuk mencuri kredensial maupun menguras isi dompet digital.",
+        "penjelasan": "Serangan phishing di dunia kripto dilakukan dengan membuat situs web, aplikasi seluler, atau halaman login palsu yang meniru persis tampilan bursa resmi dan penyedia dompet digital terkenal. Pelaku kerap menyebarkan tautan jebakan melalui pesan pribadi, email darurat palsu, komentar media sosial, hingga iklan mesin pencari dengan nama domain mirip yang hanya berbeda satu huruf atau ekstensi. Ketika korban memasukkan kata sandi, kode autentikasi, atau menghubungkan dompet lalu menandatangani izin kontrak pintar berbahaya yang disebut wallet drainer, pelaku otomatis memperoleh hak memindahkan seluruh aset dari dompet korban tanpa perlu persetujuan ulang sehingga saldo dapat terkuras dalam hitungan detik.",
+        "tanda_bahaya": [
+          "Alamat URL memiliki ejaan mirip tetapi berbeda huruf atau ekstensi domain",
+          "Tautan dikirim lewat pesan pribadi, komentar media sosial, atau email tak dikenal",
+          "Situs meminta pengisian seed phrase, private key, atau tanda tangan izin tanpa alasan jelas",
+          "Terdapat ancaman akun akan dibekukan jika tidak segera verifikasi lewat tautan"
+        ],
+        "pencegahan": [
+          "Selalu periksa alamat domain secara teliti dan akses situs resmi lewat bookmark pribadi",
+          "Jangan pernah menghubungkan dompet utama ke situs baru yang berasal dari tautan acak",
+          "Aktifkan autentikasi dua faktor (2FA) berbasis aplikasi autentikator, bukan sekadar SMS",
+          "Unduh aplikasi bursa atau dompet hanya dari toko aplikasi resmi dan verifikasi pengembangnya"
+        ],
+        "contoh_kasus_generik": "Korban menerima email palsu bertajuk 'verifikasi keamanan dompet', mengklik tautan ke domain tiruan, lalu saldo asetnya terkuras setelah menyetujui izin akses kontrak.",
+        "langkah": [
+          "Segera putuskan koneksi dompet dan cabut izin kontrak (revoke approval) pada situs mencurigakan",
+          "Pindahkan sisa aset ke dompet baru jika perangkat atau kunci privat diduga bocor",
+          "Laporkan tautan penipuan ke sipasti.ojk.go.id atau iasc.ojk.go.id beserta tangkapan layar URL"
+        ],
+        "sumber": [
+          "S1",
+          "S3",
+          "S5"
+        ]
+      },
+      "tindak_lanjut": [
+        "seed_phrase_keamanan",
+        "jika_jadi_korban"
+      ]
+    },
+    {
+      "intent_id": "seed_phrase_keamanan",
+      "nama": "Keamanan Seed Phrase & Private Key",
+      "deskripsi": "Pengertian seed phrase atau private key, larangan membagikannya ke siapa pun, penyimpanan aman, dan mitos verifikasi dompet.",
+      "contoh_kalimat": [
+        "Apa itu seed phrase dan private key?",
+        "Boleh tidak membagikan 12 kata pemulihan ke CS?",
+        "Apakah aman menyimpan seed phrase di catatan HP atau email?",
+        "Ada situs verifikasi dompet yang meminta 12 kata rahasia",
+        "Bagaimana cara menyimpan recovery phrase yang benar?",
+        "Apa risikonya kalau private key diketahui orang lain?",
+        "Ada yang mengaku admin meminta 24 kata seed phrase saya",
+        "Apakah layanan resmi pernah meminta seed phrase pengguna?",
+        "Boleh gak screenshot seed phrase buat cadangan?",
+        "Mitos sinkronisasi atau verifikasi dompet pakai seed phrase"
+      ],
+      "jawaban": {
+        "ringkasan": "Seed phrase dan private key adalah kunci kendali penuh atas seluruh aset di dompet kripto dan tidak boleh dibagikan ke siapa pun.",
+        "penjelasan": "Seed phrase yang umumnya terdiri atas 12 hingga 24 kata acak beserta private key merupakan kunci kriptografi utama yang memberikan kendali mutlak terhadap seluruh aset di dalam dompet kripto non-kustodian. Siapa pun yang mengetahui rangkaian kata atau kunci privat tersebut dapat langsung memulihkan dompet dari perangkat berbeda dan memindahkan semua dana tanpa otorisasi tambahan dari pemilik aslinya. Oleh sebab itu, penyedia layanan bursa resmi, pengembang dompet, admin komunitas, maupun regulator seperti OJK tidak pernah meminta pengguna mengetikkan seed phrase dengan dalih verifikasi dompet, sinkronisasi jaringan, pembukaan blokir, atau klaim hadiah. Menyimpannya secara luring di catatan fisik adalah langkah perlindungan paling mendasar.",
+        "tanda_bahaya": [
+          "Formulir situs atau pihak mana pun yang meminta input 12 atau 24 kata seed phrase",
+          "Dalih palsu seperti 'verifikasi dompet', 'sinkronisasi jaringan', atau 'pembatalan transaksi'",
+          "Permintaan mengirim cadangan private key lewat email, formulir online, atau pesan chat"
+        ],
+        "pencegahan": [
+          "Catat seed phrase secara luring (di kertas atau pelat logam) dan simpan di tempat aman",
+          "Jangan menyimpan foto, tangkapan layar, atau teks seed phrase di cloud, email, maupun aplikasi chat",
+          "Jangan pernah memasukkan seed phrase ke situs web mana pun di luar proses pemulihan resmi dompet",
+          "Pertimbangkan penggunaan dompet perangkat keras (hardware wallet) untuk penyimpanan jangka panjang"
+        ],
+        "contoh_kasus_generik": "Korban diminta mengisi 12 kata seed phrase pada formulir 'sinkronisasi dompet' oleh oknum yang mengaku admin; dalam beberapa menit seluruh aset di dompet dipindahkan.",
+        "langkah": [
+          "Jika seed phrase terlanjur diungkapkan, segera buat dompet baru di perangkat bersih dan pindahkan sisa aset",
+          "Jangan berkomunikasi lagi dengan pihak yang meminta kunci pemulihan",
+          "Simpan bukti percakapan dan alamat tujuan transfer pelaku untuk dilaporkan ke iasc.ojk.go.id"
+        ],
+        "sumber": [
+          "S1",
+          "S4"
+        ]
+      },
+      "tindak_lanjut": [
+        "phishing_situs_palsu",
+        "jika_jadi_korban"
+      ]
+    },
+    {
+      "intent_id": "giveaway_airdrop_palsu",
+      "nama": "Giveaway & Airdrop Palsu",
+      "deskripsi": "Modus giveaway 'kirim dulu, dapat berlipat', airdrop palsu berbayar, akun impersonasi tokoh terkenal, tanda bahaya, dan pencegahan.",
+      "contoh_kalimat": [
+        "Ada giveaway kirim 0.1 ETH nanti kembali 1 ETH, asli gak?",
+        "Airdrop koin gratis tapi disuruh transfer biaya gas dulu",
+        "Undian hadiah kripto berlipat ganda dari akun artis",
+        "Join grup VIP dapat airdrop token langka gratis",
+        "Hadiah kripto hari ini, syarat kirim koin dulu baru cair",
+        "Akun media sosial tokoh terkenal menawarkan pembagian bitcoin",
+        "Dapat pesan menang undian kripto padahal tidak pernah daftar",
+        "Kenapa giveaway yang minta transfer duluan itu penipuan?",
+        "Klaim airdrop token mengharuskan deposit saldo awal",
+        "Modus impersonasi pendiri bursa bagi-bagi koin gratis"
+      ],
+      "jawaban": {
+        "ringkasan": "Giveaway atau airdrop yang mensyaratkan transfer uang atau kripto terlebih dahulu adalah skema penipuan.",
+        "penjelasan": "Penipuan giveaway dan airdrop palsu sering memanfaatkan akun media sosial tiruan atau video siaran ulang yang memalsukan identitas tokoh publik, pendiri proyek kripto, maupun bursa terkenal. Pelaku menjanjikan pengembalian hadiah koin berlipat ganda seperti mengirim 0,1 ETH untuk menerima 1 ETH kembali, atau mengeklaim korban memenangkan undian token langka. Sebagai syarat pencairan hadiah, korban didesak mengirim sejumlah aset kripto terlebih dahulu dengan alasan verifikasi alamat, deposit awal, atau pembayaran biaya gas maupun pajak hadiah. Dalam beberapa varian lain, korban diarahkan ke situs klaim airdrop palsu yang memasang kontrak penguras isi dompet secara otomatis begitu transaksi disetujui.",
+        "tanda_bahaya": [
+          "Janji 'kirim dulu, dapat kembali berlipat ganda' dalam hitungan menit",
+          "Permintaan transfer biaya gas, pajak hadiah, atau deposit verifikasi ke alamat pribadi",
+          "Akun pengirim meniru nama/foto tokoh terkenal dengan nama pengguna sedikit berbeda",
+          "Batas waktu klaim sangat sempit agar korban tidak sempat mengecek keasliannya"
+        ],
+        "pencegahan": [
+          "Tolak semua giveaway atau airdrop yang meminta transfer uang maupun aset kripto terlebih dahulu",
+          "Verifikasi pengumuman promosi hanya melalui situs resmi dan akun terverifikasi milik platform",
+          "Gunakan dompet terpisah dengan saldo minimal jika ingin mencoba klaim airdrop komunitas"
+        ],
+        "contoh_kasus_generik": "Akun tiruan figur publik mempromosikan acara 'kirim 0,5 ETH untuk menerima kembali 2 ETH'; setelah korban mengirim kripto, dana tidak pernah dikembalikan.",
+        "langkah": [
+          "Jangan mengirim aset tambahan dengan alasan biaya pencairan hadiah",
+          "Laporkan akun tiruan ke platform media sosial terkait untuk mencegah korban lain",
+          "Laporkan alamat dompet atau rekening pelaku ke iasc.ojk.go.id bila sudah terjadi kerugian"
+        ],
+        "sumber": [
+          "S2",
+          "S3"
+        ]
+      },
+      "tindak_lanjut": [
+        "phishing_situs_palsu",
+        "jika_jadi_korban"
+      ]
+    },
+    {
+      "intent_id": "investasi_bodong",
+      "nama": "Investasi Bodong",
+      "deskripsi": "Modus investasi kripto bodong dengan janji profit tetap atau dijamin tanpa risiko, skema Ponzi atau piramida berjenjang, dan pencegahannya.",
+      "contoh_kalimat": [
+        "Ada tawaran profit tetap 5 persen tiap minggu dijamin aman",
+        "Investasi kripto modal kecil hasil besar dan pasti untung",
+        "Apakah ini skema piramida atau ponzi kripto?",
+        "Katanya bisa tarik modal plus imbal hasil tetap setiap bulan",
+        "Investasi kripto ini diklaim tidak ada risiko rugi sama sekali",
+        "Disuruh ajak member baru biar dapat bonus komisi besar",
+        "Penawaran staking atau bot trading dengan bunga harian pasti",
+        "Tanda-tanda investasi bodong berkedok aset digital",
+        "Sudah banyak testimoni orang sukses di aplikasi investasi ini",
+        "Kenapa janji untung tetap di pasar kripto itu mencurigakan?"
+      ],
+      "jawaban": {
+        "ringkasan": "Investasi bodong berkedok kripto menjanjikan imbal hasil tetap atau dijamin tanpa risiko, yang umumnya merupakan skema Ponzi atau berjenjang.",
+        "penjelasan": "Aset kripto memiliki tingkat volatilitas tinggi sehingga secara ekonomi tidak ada model perdagangan atau staking sah yang mampu menjamin imbal hasil tetap setiap hari, minggu, atau bulan tanpa risiko kerugian. Pelaku investasi bodong biasanya membungkus penipuan menggunakan istilah canggih seperti robot trading otomatis, kecerdasan buatan, atau arbitrase instan untuk meyakinkan calon korban. Pada tahap awal, pembayaran profit kepada anggota lama terlihat lancar karena sebenarnya berasal dari setoran dana anggota baru dalam struktur skema Ponzi atau piramida berjenjang. Ketika arus pendaftar baru melambat atau dana terkumpul sudah besar, penarikan dana tiba-tiba dibekukan, aplikasi ditutup, dan pengelola menghilang.",
+        "tanda_bahaya": [
+          "Menjanjikan profit tetap per hari, minggu, atau bulan secara konsisten",
+          "Menggunakan klaim 'pasti untung', 'dijamin aman', atau 'tanpa risiko rugi'",
+          "Menekankan bonus perekrutan anggota baru (skema piramida/berjenjang)",
+          "Tidak memiliki izin resmi dari OJK dan mekanisme bisnis tidak transparan"
+        ],
+        "pencegahan": [
+          "Tolak tawaran investasi dengan janji keuntungan pasti atau di luar kewajaran pasar",
+          "Verifikasi legalitas entitas penawar di daftar resmi OJK dan Satgas PASTI",
+          "Pahami bahwa testimoni kekayaan dan gaya hidup mewah dapat direkayasa untuk menarik korban"
+        ],
+        "contoh_kasus_generik": "Sebuah aplikasi menjanjikan untung 10% per minggu dari robot trading kripto; pada bulan pertama penarikan lancar, namun setelah dana besar terkumpul aplikasi mendadak tidak bisa diakses.",
+        "langkah": [
+          "Hentikan penyetoran dana segera dan jangan mengajak keluarga atau teman bergabung",
+          "Simpan bukti transfer, aplikasi, tautan undangan, serta percakapan perekrut",
+          "Laporkan entitas ilegal tersebut ke sipasti.ojk.go.id atau iasc.ojk.go.id"
+        ],
+        "sumber": [
+          "S1",
+          "S3",
+          "S6"
+        ]
+      },
+      "tindak_lanjut": [
+        "cek_legalitas_platform",
+        "jika_jadi_korban"
+      ]
+    },
+    {
+      "intent_id": "cek_legalitas_platform",
+      "nama": "Cek Legalitas Platform",
+      "deskripsi": "Pengawasan aset keuangan digital/kripto oleh OJK (bukan lagi Bappebti), cara cek whitelist OJK, kanal Satgas PASTI, dan kehati-hatian terhadap platform yang belum terdaftar.",
+      "contoh_kalimat": [
+        "Bagaimana cara cek legalitas platform kripto di Indonesia?",
+        "Di mana cek whitelist platform kripto resmi OJK?",
+        "Bagaimana cara memeriksa entitas lewat Satgas PASTI?",
+        "Platform ini tidak ada di daftar OJK, apakah pasti penipuan?",
+        "Apakah pengawasan kripto sekarang oleh OJK atau Bappebti?",
+        "Teman menyarankan aplikasi trading kripto luar negeri tanpa izin lokal",
+        "Apa alamat situs resmi Satgas PASTI dan Kontak OJK?",
+        "Aplikasi kripto mengaku sedang mengurus izin OJK, aman gak?",
+        "Bagaimana membedakan pedagang aset kripto berizin dan ilegal?",
+        "Cara verifikasi izin platform aset keuangan digital di Indonesia"
+      ],
+      "jawaban": {
+        "ringkasan": "Legalitas platform aset kripto di Indonesia kini diawasi oleh OJK dan dapat diperiksa melalui daftar resmi OJK serta kanal Satgas PASTI.",
+        "penjelasan": "Pengaturan dan pengawasan perdagangan aset keuangan digital termasuk aset kripto di Indonesia telah resmi beralih dari Bappebti ke Otoritas Jasa Keuangan (OJK). Sebelum menyetorkan dana, calon pengguna wajib memeriksa apakah platform terkait tercantum dalam daftar resmi pedagang aset keuangan digital berizin di situs OJK, serta mengecek daftar entitas ilegal yang telah dihentikan oleh Satgas PASTI melalui portal sipasti.ojk.go.id atau menghubungi layanan Kontak OJK 157. Penting dipahami bahwa tidak tercantumnya suatu platform di daftar entitas ilegal belum tentu berarti aman atau legal, dan klaim sedang mengurus izin maupun mencatut izin luar negeri tetap wajib diwaspadai karena berada di luar perlindungan hukum nasional.",
+        "tanda_bahaya": [
+          "Platform mengklaim berizin dengan mencatut logo OJK tanpa bisa diverifikasi di situs resmi",
+          "Menggunakan alasan 'sedang mengurus izin' sambil tetap menghimpun dana masyarakat",
+          "Masih mengutip regulasi atau status pengawasan usang untuk meyakinkan calon korban"
+        ],
+        "pencegahan": [
+          "Periksa daftar penyelenggara aset keuangan digital berizin langsung di situs resmi ojk.go.id",
+          "Cek daftar entitas yang dihentikan atau dilaporkan di sipasti.ojk.go.id",
+          "Hubungi Kontak OJK 157 untuk konfirmasi informasi izin apabila ragu",
+          "Pahami bahwa ketiadaan nama di daftar blokir tidak otomatis membuktikan platform aman"
+        ],
+        "contoh_kasus_generik": "Pengguna menanyakan aplikasi bursa baru yang tidak muncul di daftar izin OJK; langkah tepat adalah menunda deposit, mengecek ulang di ojk.go.id dan sipasti.ojk.go.id, serta mengonfirmasi ke Kontak OJK 157.",
+        "langkah": [
+          "Kunjungi situs resmi https://ojk.go.id untuk melihat daftar entitas keuangan berizin",
+          "Periksa peringatan dan daftar entitas ilegal di https://sipasti.ojk.go.id",
+          "Hubungi layanan resmi Kontak OJK 157 bila menemukan indikasi pencatutan izin"
+        ],
+        "sumber": [
+          "S1",
+          "S3",
+          "S4",
+          "S7",
+          "S8"
+        ]
+      },
+      "tindak_lanjut": [
+        "red_flag_umum",
+        "jika_jadi_korban"
+      ]
+    },
+    {
+      "intent_id": "romance_pig_butchering",
+      "nama": "Romance Scam / Pig Butchering",
+      "deskripsi": "Modus penipuan membangun hubungan asmara atau pertemanan daring sebelum membujuk korban berinvestasi di platform kripto palsu.",
+      "contoh_kalimat": [
+        "Kenalan dari media sosial atau aplikasi kencan ngajak investasi kripto bareng",
+        "Orang baru dikenal online tiba-tiba pamer profit trading besar",
+        "Sudah akrab chatingan terus diajak deposit ke aplikasi trading pribadi",
+        "Dia bilang mau bantu kelola modal investasiku biar sama-sama untung",
+        "Apa itu modus pig butchering atau romance scam kripto?",
+        "Gebetan online terus memaksa tambah modal investasi lebih besar",
+        "Saat mau tarik dana di situs kenalan malah disuruh bayar pajak dulu",
+        "Pola penipu membangun kedekatan emosional sebelum meminta uang",
+        "Kenalan di Telegram mengajak coba platform kripto khusus miliknya",
+        "Ciri penipuan asmara berkedok ajakan investasi aset digital"
+      ],
+      "jawaban": {
+        "ringkasan": "Romance scam atau pig butchering adalah penipuan di mana pelaku membangun kedekatan emosional atau romantis sebelum membujuk korban menyetor dana ke platform kripto palsu.",
+        "penjelasan": "Modus pig butchering memadukan rekayasa hubungan emosional dengan investasi kripto fiktif. Pelaku biasanya memulai pendekatan melalui aplikasi kencan, pesan salah sambung, atau media sosial, lalu membangun kepercayaan secara sabar selama berminggu-minggu sebelum mengenalkan topik investasi aset digital. Pelaku memamerkan tangkapan layar profit besar dan membujuk korban mendaftar pada situs atau aplikasi perdagangan palsu yang tampilannya meniru bursa sungguhan. Pada transaksi awal dengan nominal kecil, penarikan dana sengaja diloloskan agar korban yakin dan menyetor tabungan jauh lebih besar. Begitu korban ingin menarik seluruh modal beserta keuntungannya, akun langsung dikunci dengan tuntutan membayar pajak, biaya verifikasi, atau denda berulang.",
+        "tanda_bahaya": [
+          "Orang yang baru dikenal daring cepat mengarahkan obrolan ke topik investasi atau kekayaan",
+          "Menunjukkan tangkapan layar profit trading fantastis dan mengajak ikut di platform tertentu",
+          "Menolak bertemu langsung atau melakukan panggilan video yang wajar",
+          "Memaksa menambah modal atau meminta pembayaran pajak/fee agar dana bisa ditarik"
+        ],
+        "pencegahan": [
+          "Jangan pernah berinvestasi atau mengirim dana berdasarkan bujukan kenalan daring",
+          "Tolak penggunaan aplikasi atau tautan platform trading yang diberikan secara pribadi",
+          "Selalu verifikasi legalitas platform di OJK sebelum menyetor uang apa pun",
+          "Diskusikan dengan keluarga atau teman tepercaya bila merasakan tekanan emosional"
+        ],
+        "contoh_kasus_generik": "Korban berkenalan dengan seseorang di aplikasi pesan singkat selama satu bulan, lalu diajak bertransaksi di platform kripto tiruan dan akhirnya kehilangan puluhan juta rupiah ketika penarikan dana diblokir.",
+        "langkah": [
+          "Hentikan seluruh komunikasi serta jangan mengirim uang tambahan untuk alasan pencairan dana",
+          "Simpan seluruh riwayat obrolan, profil akun, URL platform, dan bukti transfer",
+          "Laporkan kasus penipuan ke iasc.ojk.go.id, bank terkait, dan pihak kepolisian"
+        ],
+        "sumber": [
+          "S3",
+          "S5",
+          "S9"
+        ]
+      },
+      "tindak_lanjut": [
+        "jika_jadi_korban",
+        "red_flag_umum"
+      ]
+    },
+    {
+      "intent_id": "penyamaran_admin_cs",
+      "nama": "Penyamaran Admin / CS Palsu",
+      "deskripsi": "Modus akun tiruan admin grup atau customer service palsu yang mengirim DM tak diminta atau menawarkan jasa pemulihan dana berbayar.",
+      "contoh_kalimat": [
+        "Ada admin grup Telegram tiba-tiba DM menawarkan bantuan transaksi",
+        "CS palsu meminta biaya di muka untuk memulihkan dana yang hilang",
+        "Akun mengaku customer service meminta data login dan rekening",
+        "Sudah transfer fee ke admin grup tapi uang tetap tidak kembali",
+        "Bagaimana membedakan admin asli dan akun tiruan di Telegram?",
+        "Modus jasa pemulihan dana korban penipuan kripto",
+        "Kenapa admin atau moderator resmi tidak pernah DM duluan?",
+        "Dihubungi tim support palsu yang minta akses remote HP atau laptop",
+        "Penipu menyamar jadi admin komunitas untuk minta verifikasi akun",
+        "Ditawari jasa recovery aset kripto asal bayar uang muka dulu"
+      ],
+      "jawaban": {
+        "ringkasan": "Penipu menyamar sebagai admin grup atau customer service untuk menghubungi korban terlebih dahulu dan meminta data sensitif maupun biaya pemulihan dana palsu.",
+        "penjelasan": "Penyamaran admin grup atau layanan pelanggan sering menyasar pengguna yang sedang bertanya atau mengeluhkan kendala transaksi di ruang publik Telegram dan media sosial. Akun tiruan yang memakai nama dan foto profil identik dengan admin resmi akan mengirim pesan pribadi tanpa diminta sambil berpura-pura membantu penyelesaian masalah. Dalam skenario lain, oknum menyasar korban penipuan yang sedang panik dengan menawarkan jasa pemulihan dana atau pelacakan aset secara cepat asalkan korban membayar uang muka atau memberikan akses perangkat dan seed phrase. Layanan pelanggan maupun moderator komunitas resmi tidak pernah menghubungi lewat pesan pribadi terlebih dahulu untuk meminta kredensial rahasia ataupun biaya pemulihan.",
+        "tanda_bahaya": [
+          "Pesan pribadi (DM) yang tidak diminta dari akun yang mengaku admin atau CS",
+          "Permintaan biaya jasa, deposit pembuka blokir, atau komisi untuk 'pemulihan dana'",
+          "Meminta kode OTP, kata sandi, seed phrase, atau pemasangan aplikasi kontrol jarak jauh",
+          "Mendesak korban mengambil keputusan cepat agar tidak sempat memeriksa profil asli"
+        ],
+        "pencegahan": [
+          "Matikan izin pesan dari orang tak dikenal atau abaikan DM yang mengaku admin/CS",
+          "Selalu hubungi layanan bantuan hanya melalui situs resmi atau pusat bantuan di dalam aplikasi resmi",
+          "Jangan pernah membayar biaya apa pun untuk janji pemulihan dana dari pihak tidak resmi",
+          "Periksa username lengkap akun secara teliti karena penipu sering hanya mengubah satu huruf"
+        ],
+        "contoh_kasus_generik": "Setelah seseorang bercerita tertipu di grup publik, oknum bermodus CS langsung mengirim DM menawarkan jasa pengembalian dana dengan syarat biaya admin 10%, yang berujung kerugian ganda.",
+        "langkah": [
+          "Blokir akun penipu dan jangan membayar biaya pemulihan atau mengirim data sensitif",
+          "Laporkan akun tiruan ke admin resmi grup dan platform media sosial terkait",
+          "Lakukan pelaporan kerugian hanya lewat kanal resmi seperti iasc.ojk.go.id atau Kontak OJK 157"
+        ],
+        "sumber": [
+          "S3",
+          "S8",
+          "S9"
+        ]
+      },
+      "tindak_lanjut": [
+        "jika_jadi_korban",
+        "seed_phrase_keamanan"
+      ]
+    },
+    {
+      "intent_id": "endorsement_influencer_fomo",
+      "nama": "Endorsement Influencer & FOMO",
+      "deskripsi": "Risiko promosi koin oleh influencer, efek psikologis FOMO (takut ketinggalan), dan alasan mengapa popularitas bukan jaminan keamanan atau legalitas.",
+      "contoh_kalimat": [
+        "Influencer terkenal bilang koin ini pasti naik, apakah aman?",
+        "Banyak orang FOMO ikut beli koin viral ini",
+        "Kalau followernya jutaan berarti proyek kriptonya bukan penipuan ya?",
+        "Review positif dari guru kripto apakah jaminan pasti untung?",
+        "Kenapa endorsement selebriti bukan jaminan legalitas proyek?",
+        "Ada tekanan slot terbatas dan ajakan beli sebelum kehabisan",
+        "Bagaimana cara menghindari jebakan FOMO saat koin sedang viral?",
+        "Bahaya ikut membeli aset kripto hanya karena promosi publik figur",
+        "Influencer dibayar untuk mempromosikan token berisiko tinggi",
+        "Takut ketinggalan tren koin yang lagi ramai dibahas media sosial"
+      ],
+      "jawaban": {
+        "ringkasan": "Endorsement influencer dan keramaian media sosial bukanlah jaminan legalitas maupun keamanan aset, sedangkan FOMO sering dimanfaatkan penipu untuk menjebak pembeli.",
+        "penjelasan": "Promosi aset kripto oleh pemengaruh media sosial, selebritas, atau figur yang menyebut dirinya pakar sering menciptakan ilusi kredibilitas dan memicu Fear of Missing Out atau rasa takut ketinggalan momentum. Padahal jumlah pengikut jutaan serta ulasan bernada optimistis sama sekali tidak membuktikan legalitas izin OJK maupun ketahanan teknis suatu proyek. Banyak kampanye promosi sebenarnya merupakan kontrak iklan berbayar tanpa uji tuntas terhadap kontrak pintar, pembagian kepemilikan token, dan kesiapan produk. Ketika pengikut ramai membeli secara tergesa-gesa akibat tekanan slot terbatas atau narasi cepat kaya, pihak pengendali token dapat melepas aset mereka ke pasar dan meninggalkan pembeli ritel menanggung kejatuhan harga.",
+        "tanda_bahaya": [
+          "Promosi berlebihan yang menonjolkan gaya hidup mewah atau testimoni cepat kaya",
+          "Kalimat mendesak seperti 'kesempatan terakhir', 'slot terbatas', atau 'segera terbang'",
+          "Promotor tidak transparan soal status sponsor dan mengabaikan penjelasan risiko",
+          "Klaim proyek aman hanya berdasarkan jumlah pengikut atau viralitas media sosial"
+        ],
+        "pencegahan": [
+          "Lakukan riset mandiri (DYOR) terhadap dokumen proyek, kontrak pintar, dan tim di baliknya",
+          "Verifikasi izin platform tempat aset diperdagangkan melalui situs resmi OJK",
+          "Jangan mengambil keputusan finansial secara terburu-buru karena tekanan FOMO",
+          "Bedakan antara konten edukasi objektif dan materi promosi berbayar"
+        ],
+        "contoh_kasus_generik": "Seorang influencer berjuta pengikut mempromosikan token baru sebagai peluang pasti kaya; pengikutnya ramai membeli karena FOMO lalu harga anjlok beberapa jam kemudian.",
+        "langkah": [
+          "Tahan keinginan membeli saat melihat tren viral sebelum melakukan verifikasi menyeluruh",
+          "Periksa status legalitas platform dan aset di kanal resmi OJK dan Satgas PASTI",
+          "Pelajari daftar red flag umum penipuan kripto sebelum menaruh dana"
+        ],
+        "sumber": [
+          "S3",
+          "S6",
+          "S10"
+        ]
+      },
+      "tindak_lanjut": [
+        "pump_dump",
+        "red_flag_umum"
+      ]
+    },
+    {
+      "intent_id": "red_flag_umum",
+      "nama": "Red Flag Umum Penipuan Kripto",
+      "deskripsi": "Ringkasan tanda bahaya utama penipuan aset kripto seperti jaminan profit, tekanan waktu, transfer ke rekening pribadi, dan permintaan data rahasia.",
+      "contoh_kalimat": [
+        "Apa saja tanda bahaya umum penipuan kripto?",
+        "Tolong rangkum ciri-ciri penipuan aset kripto",
+        "Red flag apa yang harus diwaspadai sebelum investasi kripto?",
+        "Ciri penawaran kripto yang mencurigakan dan kemungkinan ilegal",
+        "Kenapa permintaan transfer ke rekening pribadi itu tanda bahaya?",
+        "Apa saja sinyal bahaya dari aplikasi trading kripto abal-abal?",
+        "Daftar checklist agar tidak tertipu modus investasi kripto",
+        "Ciri penawaran memakai tekanan waktu dan kelangkaan semu",
+        "Tanda peringatan dini penipuan keuangan digital",
+        "Bagaimana mengenali indikasi awal penipuan kripto?"
+      ],
+      "jawaban": {
+        "ringkasan": "Tanda bahaya utama penipuan kripto meliputi janji profit dijamin, tekanan waktu, transfer ke rekening pribadi, permintaan seed phrase, dan ketiadaan izin resmi OJK.",
+        "penjelasan": "Berbagai modus penipuan aset digital umumnya menampilkan pola peringatan dini yang serupa meskipun dikemas dengan nama aplikasi atau narasi yang berganti-ganti. Indikasi terkuat antara lain janji imbal hasil tetap dan pasti untung tanpa risiko, tekanan waktu atau klaim kuota terbatas agar calon korban tidak sempat memeriksa fakta, serta instruksi mentransfer dana ke rekening bank perorangan maupun dompet pribadi tak terverifikasi. Selain itu, permintaan seed phrase, private key, kata sandi, ataupun tagihan biaya pajak guna membuka blokir penarikan merupakan sinyal penipuan yang sangat jelas. Menerapkan prinsip Legal dan Logis melalui pengecekan izin OJK serta kewajaran imbal hasil membantu masyarakat menghindari kerugian sebelum dana berpindah tangan.",
+        "tanda_bahaya": [
+          "Menjanjikan profit tetap atau keuntungan pasti tanpa risiko",
+          "Menggunakan tekanan waktu ('hari ini terakhir', 'slot terbatas') agar korban tidak sempat berpikir",
+          "Meminta transfer dana ke rekening pribadi atau alamat dompet perorangan yang tidak resmi",
+          "Meminta seed phrase, private key, kata sandi, atau kode OTP dengan alasan apa pun",
+          "Platform tidak tercantum dalam daftar penyelenggara berizin OJK atau masuk daftar Satgas PASTI",
+          "Mengharuskan pembayaran biaya tambahan atau pajak agar dana bisa ditarik"
+        ],
+        "pencegahan": [
+          "Terapkan prinsip 2L (Legal dan Logis): pastikan izinnya jelas di OJK dan imbal hasilnya masuk akal",
+          "Jangan pernah mentransfer uang ke rekening perorangan untuk aktivitas platform investasi",
+          "Jaga kerahasiaan seed phrase, private key, serta kredensial akun secara ketat",
+          "Selalu cek ulang melalui ojk.go.id atau sipasti.ojk.go.id sebelum menyetor dana"
+        ],
+        "contoh_kasus_generik": "Sebuah penawaran menjanjikan profit 10% per minggu, mendesak transfer hari itu juga ke rekening pribadi, lalu menagih fee tambahan saat penarikan diajukan.",
+        "langkah": [
+          "Hentikan seluruh rencana transfer atau interaksi dengan pihak penawar",
+          "Verifikasi nama entitas di daftar resmi OJK dan Satgas PASTI",
+          "Simpan bukti penawaran mencurigakan untuk dilaporkan jika berpotensi merugikan masyarakat"
+        ],
+        "sumber": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6"
+        ]
+      },
+      "tindak_lanjut": [
+        "cek_legalitas_platform",
+        "jika_jadi_korban"
+      ]
+    },
+    {
+      "intent_id": "jika_jadi_korban",
+      "nama": "Langkah Jika Menjadi Korban",
+      "deskripsi": "Panduan darurat jika sudah menjadi korban penipuan kripto: hentikan transfer, simpan bukti, lapor ke IASC OJK, Satgas PASTI, Kontak 157, bank, dan aparat, serta waspada jasa pemulihan dana palsu.",
+      "contoh_kalimat": [
+        "Saya sudah terlanjur jadi korban penipuan kripto, harus bagaimana?",
+        "Uang sudah terlanjur ditransfer ke penipu, langkah selanjutnya apa?",
+        "Ke mana saya harus melapor jika tertipu investasi kripto ilegal?",
+        "Langkah darurat setelah tertipu atau saldo dompet dicuri",
+        "Bagaimana cara lapor ke iasc.ojk.go.id dan Kontak 157?",
+        "Apakah saya harus menghubungi bank dan melapor ke polisi?",
+        "Ada yang menawarkan jasa pemulihan dana hilang, apakah aman?",
+        "Bukti apa saja yang perlu disimpan setelah terkena penipuan?",
+        "Saya sudah terlanjur kirim uang ke rekening penipu",
+        "Cara melaporkan kasus scam kripto ke Satgas PASTI"
+      ],
+      "jawaban": {
+        "ringkasan": "Jika menjadi korban: hentikan transfer, simpan bukti digital, hubungi bank, dan laporkan ke IASC OJK, Satgas PASTI, Kontak OJK 157, serta polisi.",
+        "penjelasan": "Kecepatan bertindak sangat menentukan peluang penanganan saat Anda mengalami penipuan aset kripto atau transaksi keuangan digital. Langkah paling utama adalah segera menghentikan seluruh transfer tambahan, menolak membayar biaya pembukaan blokir maupun pajak fiktif, dan memutus komunikasi dengan pelaku. Simpan semua bukti secara utuh meliputi bukti transfer bank, hash transaksi blockchain, nomor rekening tujuan, tautan situs, serta tangkapan layar percakapan. Setelah itu segera hubungi pihak bank atau penyedia jasa pembayaran untuk melaporkan transaksi mencurigakan, lalu ajukan laporan resmi melalui Indonesia Anti-Scam Centre di iasc.ojk.go.id, Satgas PASTI di sipasti.ojk.go.id, Kontak OJK 157, dan kepolisian. Waspadai pula penipuan lanjutan yang menawarkan jasa pemulihan dana berbayar di media sosial.",
+        "tanda_bahaya": [
+          "Oknum meminta bayaran di muka untuk 'jasa pemulihan dana' atau 'hacker pengembali aset'",
+          "Pihak tidak dikenal menghubungi lewat DM dan meminta seed phrase untuk melacak dana",
+          "Pelaku meminta transfer tambahan sebagai syarat pencairan saldo yang tertahan"
+        ],
+        "pencegahan": [
+          "Jangan pernah membayar biaya jasa pemulihan dana kepada pihak mana pun di media sosial",
+          "Jangan bagikan data sensitif baru (OTP, PIN, seed phrase) kepada pihak yang mengaku bisa menolong",
+          "Gunakan hanya saluran pengaduan resmi milik regulator, perbankan, dan aparat penegak hukum"
+        ],
+        "contoh_kasus_generik": "Korban yang kehilangan dana akibat platform ilegal segera menghentikan komunikasi dengan pelaku, menyimpan bukti mutasi rekening dan tangkapan layar chat, lalu melapor ke bank dan iasc.ojk.go.id.",
+        "langkah": [
+          "Hentikan semua transfer dana tambahan dan putuskan komunikasi dengan pelaku",
+          "Simpan seluruh bukti digital (bukti transfer, hash transaksi, nomor rekening, URL, tangkapan layar chat)",
+          "Segera hubungi pihak bank atau penyedia jasa pembayaran untuk melaporkan transaksi penipuan",
+          "Laporkan kejadian secara resmi ke https://iasc.ojk.go.id, https://sipasti.ojk.go.id, atau Kontak OJK 157",
+          "Buat laporan resmi ke aparat penegak hukum (kepolisian) dengan membawa berkas bukti",
+          "Waspadai penipuan lanjutan berkedok jasa pemulihan dana berbayar"
+        ],
+        "sumber": [
+          "S3",
+          "S8",
+          "S9",
+          "S10"
+        ]
+      },
+      "tindak_lanjut": [
+        "penyamaran_admin_cs",
+        "cek_legalitas_platform"
+      ]
+    }
+  ],
+  "sumber": {
+    "S1": {
+      "judul": "Hingga Mei 2026, OJK Bersama Satgas PASTI Hentikan 228 Platform Kripto Ilegal",
+      "url": "https://investortrust.id/market/111812/hingga-mei-2026-ojk-bersama-satgas-pasti-hentikan-228-platform-kripto-ilegal",
+      "tanggal_akses": "01 Desember 2026"
+    },
+    "S2": {
+      "judul": "Satgas PASTI Hentikan Kegiatan YWWSDC dan RTHAE Terkait Dugaan Investasi Ilegal Aset Kripto",
+      "url": "https://ojk.go.id/id/berita-dan-kegiatan/info-terkini/Pages/Satgas-PASTI-Hentikan-Kegiatan-YWWSDC-dan-RTHAE-Terkait-Dugaan-Investasi-Ilegal-Aset-Kripto.aspx",
+      "tanggal_akses": "01 Desember 2026"
+    },
+    "S3": {
+      "judul": "Satgas PASTI Hentikan 27 Gadai Swasta Ilegal dan 228 Pedagang Aset Keuangan Digital Ilegal",
+      "url": "https://ojk.go.id/id/berita-dan-kegiatan/info-terkini/Pages/Satgas-PASTI-Hentikan-27-Gadai-Swasta-Ilegal-dan-228-Pedagang-Aset-Keuangan-Digital-Ilegal.aspx",
+      "tanggal_akses": "01 Desember 2026"
+    },
+    "S4": {
+      "judul": "Pengaturan dan Pengawasan Aset Kripto di Indonesia Beralih dari Bappebti ke OJK",
+      "url": "https://investortrust.id/market/111812/hingga-mei-2026-ojk-bersama-satgas-pasti-hentikan-228-platform-kripto-ilegal",
+      "tanggal_akses": "01 Desember 2026"
+    },
+    "S5": {
+      "judul": "Pola Modus Penipuan: Penawaran Mengatasnamakan Perusahaan Asing atau Mengaku Mengurus Izin OJK",
+      "url": "https://ojk.go.id/id/berita-dan-kegiatan/info-terkini/Pages/Satgas-PASTI-Hentikan-Kegiatan-YWWSDC-dan-RTHAE-Terkait-Dugaan-Investasi-Ilegal-Aset-Kripto.aspx",
+      "tanggal_akses": "01 Desember 2026"
+    },
+    "S6": {
+      "judul": "Statistik Konteks: Jumlah Konsumen Aset Kripto Mencapai 23,21 Juta Akun pada Agustus 2026",
+      "url": "https://investortrust.id/market/118455/transaksi-kripto-menguat-ojk-minta-masyarakat-tak-asal-investasi",
+      "tanggal_akses": "01 Desember 2026"
+    },
+    "S7": {
+      "judul": "Portal Resmi Otoritas Jasa Keuangan (OJK) — Informasi Pengawasan dan Daftar Entitas Berizin",
+      "url": "https://ojk.go.id",
+      "tanggal_akses": "01 Desember 2026"
+    },
+    "S8": {
+      "judul": "Portal Resmi Satgas PASTI — Informasi dan Pengaduan Aktivitas Keuangan Ilegal",
+      "url": "https://sipasti.ojk.go.id",
+      "tanggal_akses": "01 Desember 2026"
+    },
+    "S9": {
+      "judul": "Indonesia Anti-Scam Centre (IASC OJK) — Kanal Pelaporan Penipuan Transaksi Keuangan",
+      "url": "https://iasc.ojk.go.id",
+      "tanggal_akses": "01 Desember 2026"
+    },
+    "S10": {
+      "judul": "Layanan Konsumen Kontak OJK 157 dan Edukasi Perlindungan Konsumen Keuangan Digital",
+      "url": "https://ojk.go.id",
+      "tanggal_akses": "01 Desember 2026"
+    }
+  }
+}
