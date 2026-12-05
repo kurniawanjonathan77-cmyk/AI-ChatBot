@@ -1,0 +1,9 @@
+# requirements.txt
+# Library stdlib / minimal untuk pengembangan dan evaluasi proyek UAS AI
+# Library ini HANYA dipakai di pengembangan/tests, BUKAN untuk runtime server (app.py)
+
+numpy>=1.24.0
+scikit-learn>=1.3.0  # hanya buat verifikasi TF-IDF dan tes, BUKA runtime
+pytest>=7.0.0        #untuk menjalankan tes unit
+matplotlib>=3.6.0    #untuk plot confusion matrix dan figures
+pandas>=1.5.0        #untuk manipulasi data hasil evaluasi

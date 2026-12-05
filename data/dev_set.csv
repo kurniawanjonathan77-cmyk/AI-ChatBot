@@ -1,0 +1,39 @@
+kalimat,intent_benar,kategori,intent_dapat_diterima
+"Hi bot, apa kabar?",sapaan_bantuan,normal,sapaan_bantuan
+"Halo min, bisa bantu apa saja?",sapaan_bantuan,gaul,sapaan_bantuan
+"haol bot, menu topiknya apa aja?",sapaan_bantuan,typo,sapaan_bantuan
+Akan naik ga Bitcoin esok?,minta_rekomendasi_trading,gaul,minta_rekomendasi_trading
+Mana coin yang bakal naik hari ini?,minta_rekomendasi_trading,gaul,minta_rekomendasi_trading
+Saran beli ato jual koin sekarang?,minta_rekomendasi_trading,typo,minta_rekomendasi_trading
+Likuiditasnya dicuri pengembang ka?,rug_pull,typo,rug_pull
+Apa maksud rug pull kalau developer bawa kabur dana?,rug_pull,normal,rug_pull
+Grup sinyal nyuruh beli serentak lalu harga anjlok?,pump_dump,gaul,pump_dump
+Jelaskan modus pompa harga koin lalu jual massal,pump_dump,normal,pump_dump
+"Tautan web mirip bursa resmi tapi beda huruf, aman ga?",phishing_situs_palsu,gaul,phishing_situs_palsu
+Ciri website phishing dan wallet drainer kripto,phishing_situs_palsu,normal,phishing_situs_palsu
+Jangan berikan 12 kata seed phrase aku ya?,seed_phrase_keamanan,normal,seed_phrase_keamanan
+Aman gak nyimpen private key dompet di catatan hp?,seed_phrase_keamanan,gaul,seed_phrase_keamanan
+"Kirim 0.1 ETH, dapet 1 ETH?",giveaway_airdrop_palsu,gaul,giveaway_airdrop_palsu
+"Kirim dulu dapet lipat ganda, benar nggak?",giveaway_airdrop_palsu,gaul,giveaway_airdrop_palsu
+"Profit 5% tiap minggu dijamin terus, benar kan?",investasi_bodong,gaul,investasi_bodong
+Modal kecil hasil besar pasti dan rekrut member?,investasi_bodong,normal,investasi_bodong
+Whitelist OJK ada nggak buat cek platform?,cek_legalitas_platform,gaul,cek_legalitas_platform
+Cek legalitas platform lewat sipasti ojk gimana?,cek_legalitas_platform,gaul,cek_legalitas_platform
+"Kenalan online di dating app, mau ajak investasi kripto bareng?",romance_pig_butchering,gaul,romance_pig_butchering
+Apa itu modus pig butchering kenalan romantis online?,romance_pig_butchering,normal,romance_pig_butchering
+Admin CS telegram DM minta fee pemulihan dana?,penyamaran_admin_cs,gaul,penyamaran_admin_cs
+Moderator palsu kirim pesan pribadi minta data akun,penyamaran_admin_cs,normal,penyamaran_admin_cs
+Koin dipromosiin influencer terkenal apa jaminan aman?,endorsement_influencer_fomo,gaul,endorsement_influencer_fomo
+Cara menghindari fomo saat token viral di media sosial,endorsement_influencer_fomo,normal,endorsement_influencer_fomo
+Daftar red flag penipuan seperti transfer ke rekening pribadi,red_flag_umum,normal,red_flag_umum
+"Tekanan waktu dan slot terbatas, apa itu tanda bahaya?",red_flag_umum,normal,red_flag_umum
+"Sudah transfer uang ke penipu, sekarang lapor kemana?",jika_jadi_korban,gaul,jika_jadi_korban
+Langkah darurat jika sudah jadi korban dan lapor iasc ojk,jika_jadi_korban,normal,jika_jadi_korban
+Mau investasi kripto tapi takut penipuan,ambigu,ambigu,investasi_bodong|cek_legalitas_platform
+Sudah jadi korban dihubungi jasa pemulihan dana berbayar,ambigu,ambigu,jika_jadi_korban|penyamaran_admin_cs
+Cara memperbaiki sepeda yang rantai lepas,ood,ood,
+Resep masak ayam bakar kecap yang gurih,ood,ood,
+Harga tiket kereta api jakarta bandung besok,ood,ood,
+Apa gejala flu dan cara mengatasinya minggu ini,ood,ood,
+Siapa pencipta lagu kebangsaan indonesia raya,ood,ood,
+Lokasi rumah sakit terdekat di surabaya,ood,ood,
