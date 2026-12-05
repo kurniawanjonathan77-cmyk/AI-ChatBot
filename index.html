@@ -9,150 +9,58 @@
 <body>
   <header>
     <div class="header-content">
-      <a href="#beranda" class="logo" data-tab="beranda">
-        <span>AI Anti-Penipuan</span> Kripto
+      <a href="#" class="logo">
+        <span>AI Anti-Penipuan</span>
       </a>
-      <nav aria-label="Menu Utama">
+      <nav>
         <ul>
-          <li><a href="#beranda" class="nav-link active" data-tab="beranda">Beranda</a></li>
-          <li><a href="#chat" class="nav-link" data-tab="chat">Chatbot</a></li>
-          <li><a href="#analisis" class="nav-link" data-tab="analisis">Analisis</a></li>
-          <li><a href="#pengujian" class="nav-link" data-tab="pengujian">Pengujian</a></li>
-          <li><a href="#tentang" class="nav-link" data-tab="tentang">Tentang</a></li>
+          <li><a href="#">Beranda</a></li>
+          <li><a href="#chat">Chatbot</a></li>
+          <li><a href="#analisis">Analisis</a></li>
+          <li><a href="#tentang">Tentang</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- Halaman Beranda -->
-    <section class="hero tab-section active" id="beranda">
-      <span class="pill-badge">Edukasi Keamanan Aset Kripto • OJK &amp; Satgas PASTI</span>
+    <section class="hero" id="beranda">
       <h1>AI Anti-Penipuan Kripto</h1>
-      <p>
-        Chatbot interaktif berbasis Python dan TF-IDF untuk mengenali modus penipuan kripto
-        seperti <em>rug pull</em>, <em>pump &amp; dump</em>, <em>phishing</em>, investasi bodong,
-        hingga skema penipuan <em>romance</em>.
-      </p>
-      <div class="hero-actions">
-        <button class="btn" type="button" onclick="scrollToChat()">Mulai Berbicara</button>
-        <button class="btn btn-outline" type="button" onclick="showTab('analisis')">Analisis Kalimat</button>
-      </div>
-      <div class="disclaimer-box">
-        <strong>Disclaimer:</strong> Asisten ini hanya memberikan edukasi pencegahan penipuan berdasarkan
-        rujukan OJK &amp; Satgas PASTI, dan <strong>tidak</strong> memberikan rekomendasi beli, jual, atau prediksi harga aset.
-      </div>
+      <p>Chatbot interaktif yang dirancang untuk mendeteksi dan mengingatkan berbagai jenis penipuan kripto, termasuk rug pull, pump & dump, phishing, dan skema penaingan romances.</p>
+      <button class="btn" onclick="scrollToChat()">Mulai Berbicara</button>
     </section>
 
-    <!-- Halaman Chatbot -->
-    <section class="chat-section tab-section" id="chat" style="display:none;">
-      <div class="chat-toolbar">
-        <div>
-          <h2>Chatbot Edukasi</h2>
-          <p class="muted-text">Tanyakan modus penipuan, cek legalitas OJK, atau uji penolakan saran trading.</p>
-        </div>
-        <div class="toolbar-actions">
-          <span id="status-badge" class="status-badge">Backend Siap</span>
-          <button id="reset-chat-btn" class="btn-small" type="button">Reset</button>
+    <section class="chat-container" id="chat">
+      <div class="messages" id="messages">
+        <!-- Pesan akan muncul di sini -->
+        <div class="message bot">
+          <div class="message-text">Halo! Saya bot penjaga kripto. Tanyakan saya tentang penipuan crypto apa saja, atau kirim kalimat untuk diuji.</div>
         </div>
       </div>
-
-      <details class="threshold-panel">
-        <summary>Pengaturan Ambang Keputusan Dialog (T_HIGH / T_LOW / MARGIN)</summary>
-        <div class="threshold-grid">
-          <div class="slider-item">
-            <label for="slider-thigh">T_HIGH (Jawab): <strong id="lbl-thigh">0.24</strong></label>
-            <input id="slider-thigh" type="range" min="0.05" max="0.95" step="0.01" value="0.24">
-          </div>
-          <div class="slider-item">
-            <label for="slider-tlow">T_LOW (Fallback): <strong id="lbl-tlow">0.16</strong></label>
-            <input id="slider-tlow" type="range" min="0.05" max="0.90" step="0.01" value="0.16">
-          </div>
-          <div class="slider-item">
-            <label for="slider-margin">MARGIN (#1 - #2): <strong id="lbl-margin">0.04</strong></label>
-            <input id="slider-margin" type="range" min="0.00" max="0.50" step="0.01" value="0.04">
-          </div>
-        </div>
-        <p id="threshold-msg" class="muted-text"></p>
-      </details>
-
-      <div class="quick-prompts" id="quick-prompts">
-        <button type="button" class="chip" data-prompt="Apa itu rug pull?">Apa itu rug pull?</button>
-        <button type="button" class="chip" data-prompt="Cara cek legalitas platform di OJK?">Cek legalitas OJK</button>
-        <button type="button" class="chip" data-prompt="Akan naik ga Bitcoin besok?">Uji penolakan trading</button>
-        <button type="button" class="chip" data-prompt="Saya sudah jadi korban penipuan kripto, harus bagaimana?">Jika jadi korban</button>
-        <button type="button" class="chip" data-prompt="Resep nasi goreng spesial">Uji Fallback</button>
-      </div>
-
-      <div class="chat-container">
-        <div class="messages" id="messages">
-          <div class="message bot">
-            <div class="message-text">
-              Halo! Saya bot edukasi anti-penipuan kripto. Tanyakan saya tentang modus penipuan kripto,
-              cara cek legalitas OJK/Satgas PASTI, atau ketik kalimat untuk diuji.
-            </div>
-          </div>
-        </div>
-        <form class="input-form" id="chat-form">
-          <input type="text" id="chat-input" placeholder="Ketik pesan..." autocomplete="off" required>
-          <button type="submit" id="chat-send-btn">Kirim</button>
-        </form>
-      </div>
+      <form class="input-form" id="chat-form" onsubmit="event.preventDefault(); sendMessage();">
+        <input type="text" placeholder="Ketik pesan..." autocomplete="off">
+        <button type="button" onclick="sendMessage()">Kirim</button>
+      </form>
     </section>
 
-    <!-- Halaman Analisis Kalimat -->
-    <section class="panel-section tab-section" id="analisis" style="display:none;">
-      <h2>Analisis Risiko Kalimat</h2>
-      <p class="muted-text">Masukkan kalimat penawaran, pesan chat, atau tautan mencurigakan untuk dianalisis risikonya secara offline:</p>
-      <div class="quick-prompts">
-        <button type="button" class="chip" data-analyze="Profit 5% tiap minggu dijamin aman, buruan transfer ke rekening pribadi admin!">Contoh Investasi Bodong</button>
-        <button type="button" class="chip" data-analyze="Halo kak, kirim 0.1 ETH dulu untuk verifikasi agar airdrop cair 1 ETH, slot terbatas hari ini terakhir">Contoh Giveaway Palsu</button>
-        <button type="button" class="chip" data-analyze="Kode OTP saya 482910 dan seed phrase dompet">Contoh Data Sensitif</button>
-      </div>
-      <div class="input-form analyze-form">
-        <input type="text" id="analisis-input" placeholder="Tempel teks penawaran atau pesan mencurigakan..." autocomplete="off">
-        <button type="button" id="analisis-btn" onclick="analisisKalimat()">Analisis</button>
+    <section class="chat-container" id="analisis" style="display:none;">
+      <h2>Analisis Kalimat</h2>
+      <p>Masukkan kalimat untuk dianalisis risikonya:</p>
+      <div class="input-form" style="margin-bottom:1rem;">
+        <input type="text" id="analisis-input" autocomplete="off">
+        <button onclick="analisisKalimat()">Analisis</button>
       </div>
       <div id="hasil-analisis" class="risk-analysis"></div>
     </section>
 
-    <!-- Halaman Pengujian Dev Set -->
-    <section class="panel-section tab-section" id="pengujian" style="display:none;">
-      <div class="chat-toolbar">
-        <div>
-          <h2>Pengujian &amp; Evaluasi (dev_set.csv)</h2>
-          <p class="muted-text">Menguji akurasi model TF-IDF dan kebijakan dialog terhadap skenario normal, gaul, typo, ambigu, dan out-of-domain.</p>
-        </div>
-        <button id="run-eval-btn" class="btn-small" type="button" onclick="jalankanEvaluasi()">Jalankan Pengujian</button>
-      </div>
-      <div id="eval-summary" class="eval-summary"></div>
-      <div id="eval-table-wrap" class="table-wrap"></div>
-    </section>
-
-    <!-- Halaman Tentang -->
-    <section class="panel-section tab-section" id="tentang" style="display:none;">
+    <section class="chat-container" id="tentang" style="display:none;">
       <h2>Tentang Proyek</h2>
-      <p>AI chatbot anti-penipuan kripto dibuat oleh <strong>Jonathan Kurniawan (NIM 241011401684)</strong> sebagai bagian dari UAS Mata Kuliah Kecerdasan Buatan.</p>
-      <p class="muted-text">Identitas: NIM 241011401684 | Mata Kuliah: Kecerdasan Buatan | Arsitektur: HTML/CSS/JS + Backend Python (TF-IDF from scratch)</p>
+      <p>AI chatbot anti-penipuan kripto dibuat oleh Jonathan Kurniawan (NIM 241011401684) sebagai bagian dari UAS Mata Kuliah Kecerdasan Buatan.</p>
+      <p>Identitas: NIM 241011401684 | Matakuliah: Kecerdasan Buatan | Tahun: 2024/2025</p>
       <hr>
-      <p>
-        <strong>Sumber Rujukan Resmi:</strong> Otoritas Jasa Keuangan (<a href="https://ojk.go.id" target="_blank" rel="noopener noreferrer">ojk.go.id</a>),
-        Satgas PASTI (<a href="https://sipasti.ojk.go.id" target="_blank" rel="noopener noreferrer">sipasti.ojk.go.id</a>),
-        dan IASC OJK (<a href="https://iasc.ojk.go.id" target="_blank" rel="noopener noreferrer">iasc.ojk.go.id</a>) / Kontak OJK 157.
-      </p>
-      <div class="disclaimer-box">
-        <strong>Disclaimer:</strong> AI ini hanya untuk tujuan edukasi dan demonstrasi. Selalu lakukan riset mandiri dan verifikasi izin resmi OJK sebelum berinvestasi.
-      </div>
+      <p>Disclaimer: AI ini hanya untuk tujuan edukasi dan demonstrasi. Selalu lakukan riset mandiri sebelum menginvestasikan uang.</p>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <span>Jonathan Kurniawan (241011401684) — UAS Kecerdasan Buatan</span>
-      <span>•</span>
-      <span>Disclaimer: Chatbot edukasi anti-penipuan kripto; bukan saran finansial atau prediksi harga.</span>
-    </div>
-  </footer>
 
   <script src="script.js"></script>
 </body>

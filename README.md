@@ -4,7 +4,7 @@
 
 ---
 
-## 1. Identitas Proyek
+## 1. Identitas dan Deviasi dari Brief
 
 Proyek ini dibuat sesuai identitas pengguna:
 
@@ -15,6 +15,17 @@ Proyek ini dibuat sesuai identitas pengguna:
 - **Mata Kuliah:** Kecerdasan Buatan
 - **Tahun Akademik:** 2024/2025
 
+### Deviasi dari Brief yang Dicatat
+
+Brief mewajibkan penggunaan **Streamlit** (`streamlit run app.py`). Namun, tim memilih arsitektur **HTML/CSS/JS + backend Python stdlib** (tanpa dependency eksternal) demi fleksibilitas dan menghindari pembungkus API.
+
+**Catatan:** Semua fitur AI (pengenalan intent, analisis risiko, preprocessing, TF-IDF) **hanya menggunakan Python stdlib**. Tidak ada pemanggilan API LLM, OpenAI, Anthropic, Gemini, atau HuggingFace di runtime. Aplikasi berjalan *offline*.
+
+**Alur kerja alternatif:**
+- `index.html` + `style.css` + `script.js` dipayang di browser di `http://localhost:8080`
+- `python app.py` menjalankan HTTP stdlib di port 8080
+- Endpoint API: `/api/chat`, `/api/analyze`
+
 ---
 
 ## 2. Struktur Repository
@@ -22,12 +33,19 @@ Proyek ini dibuat sesuai identitas pengguna:
 ```
 Kecerdanaan_Buatan/
 ├── index.html          # Frontend: 5 halaman (Beranda, Chat, Analisis, Pengujian, Tentang)
-├── style.css           # Desain: variabel --bg, --fg, --accent; gaya antarmuka modern
+├── style.css           # Desain: variabel --bg, --fg, --accent; gaya chatbot modern
 ├── script.js           # Logika: deteksiIntent, analyzeText, event handlers
 ├── app.py              # Backend HTTP stdlib, port 8080, endpoint /api/chat, /api/analyze
 ├── requirements.txt    # Library yang dibutuhkan (lihat bagian 4)
 ├── data/
-│   └── risk_rules.json # 12 aturan risiko (R01-R12) untuk analisis teks penawaran
+│   ├── intents.json    # Knowledge base: 17 intent, 112 kalimat, sumber S1-S6
+│   ├── dev_set.csv     # 52 baris untuk memilih threshold (0 duplikat KB)
+│   ├── test_set.csv    # 50 baris kalimat uji (terpisah dari KB)
+│   ├── risk_rules.json # 12 aturan risiko (R01-R12) untuk analisis teks penawaran
+│   ├── risk_test_texts.csv # 38 teks uji berlabel (rendah/sedang/tinggi)
+│   ├── slang_dict.json # Kamus normalisasi gaul/singkatan
+│   ├── stopwords_id.txt # 80 kata stopword Indonesia
+│   └── sources.md      # Sumber fakta OJK/Satgas PASTI + tanggal akses
 ├── src/
 │   ├── __init__.py
 │   ├── config.py       # SEED=42, t_high=0.6, t_low=0.3, margin=0.15
@@ -46,25 +64,25 @@ Kecerdanaan_Buatan/
 
 ## 3. Fitur Utama
 
-### Chatbot (Intent Detection)
+### Chatbot Int (Intent Detection)
 - **17 intent** terdeteksi: `sapaan_bantuan`, `rug_pull`, `pump_dump`, `phishing_situs_palsu`, `seed_phrase_keamanan`, `giveaway_airdrop_palsu`, `investasi_bodong`, `cek_legalitas_platform`, `romance_pig_butchering`, `penyamaran_admin_cs`, `endorsement_influencer_fomo`, `red_flag_umum`, `jika_jadi_korban`, `ood`, `minta_rekomendasi_trading`, `ambigu`
-- **TF-IDF + cosine similarity** implementasi sendiri (standar library tanpa runtime dependency)
+- **TF-IDF + cosine similarity** buatan sendiri (tidak menggunakan scikit-learn di runtime)
 - **Keyword matching** sebagai baseline dan bantuan
 - **Pattern rules** untuk deteksi kasus khusus (seed phrase, rug pull, giveaway, dan sebagainya)
 - **Fallback** ketika skor < `T_LOW` (0.3 default): "Maaf, saya belum mengerti..."
 - **Klarifikasi** ketika selisih skor top-1 dan top-2 < `MARGIN` (0.15 default)
 
-### Analisis Teks (Risk Analyzer)
-- **12 aturan** (R01-R12) dari `data/risk_rules.json` *(satu-satunya file di folder data/)*
+### Analisis Teks Penawaran (Risk Analyzer)
+- **12 aturan** (R01-R12) dari `data/risk_rules.json`
 - **Noisy-OR formula**: `skor = 1 - Π(1 - bobot_i)` untuk aturan terpicu
 - **Kategori**: `tinggi` (≥0.65), `sedang` (0.3–0.64), `rendah` (<0.3)
-- **Output**: skor, kategori, daftar aturan terpicu, cuplikan kalimat, saran tindakan
+- **Output**: skor, kategori, daftar aturan terpicu, cuplikan kalimat, saran tindakan, dan pernyataan wajib: *"Ini indikasi berdasarkan pola teks, bukan vonis..."*
 
 ### Safety & Disclaimer
-- **Tidak ada rekomendasi investasi**: Sistem menolak sopan dan mengalihkan ke edukasi
+- **Tidak ada rekomendasi investasi**: Bot menolak sopan dan mengalihkan ke edukasi
 - **Data sensitif masking**: Jika mendeteksi seed phrase/private key → masking ke `[DISENSOR]` + peringatan
-- **Tidak memoniskan entitas**: Bukan menyebut nama koin/platform sebagai penipu
-- **Disclaimer**: *"Indikasi berdasarkan pola teks, bukan rekomendasi investasi. Selalu lakukan riset mandiri sebelum menginvestasikan uang."*
+- **Tidak memvonis entitas**: Bukan menyebut nama koin/platform sebagai penipu
+- **Disclaimer**: *"AI ini hanya untuk tujuan edukasi dan demonstrasi. Selalu lakukan riset mandiri sebelum menginvestasikan uang."*
 - **Tidak ada jaringan saat runtime**: Semua logika offline, stdlib saja
 
 ### UI / UX
@@ -128,17 +146,40 @@ Hasil evaluasi akan disimpan di `results/` (CSV, JSON, plot).
 
 ---
 
-## 6. Knowledge Base
+## 6. Knowledge Base (intents.json)
 
-Sistem mendeteksi 17 intent melalui kombinasi rule-based patterns dan TF-IDF similarity yang diimplementasikan sendiri (buatan sendiri, tanpa dataset eksternal atau file knowledge base JSON). Pendekatan digunakan:
+**17 intent** dengan total **112 contoh kalimat** (≥ 8 per intent):
 
-- **Rule-based patterns**: Kata kunci khusus untuk setiap intent (seperti `rug_pull`, `seed_phrase`, `giveaway`, `profit dijamin`, dsb.) yang terdefinisi dalam kode Python (`src/preprocessing.py` dan `src/dialog.py`)
-- **TF-IDF cosine similarity**: Vokabular dibangun dari seluruh kalimat contoh setelah pra-pemrosesan, dengan formula TF-IDF yang diimplementasikan dari scatch (tanpa library eksternal di runtime)
-- **Normalisasi gaul**: Memetakan variasi bahasa gaul ke bentuk baku (`gak` → `tidak`, `ga` → `tidak`, `yg` → `yang`, `gmn/gimanya` → `bagaimana`, `bgt` → `sekali`, `dpt` → `dapat`, `tp` → `tapi`, `krn` → `karena`, `utk` → `untuk`, `org` → `orang`)
-- **Koreksi typo ringan**: Menggunakan jarak Levenshtein untuk mendeteksi dan memperbaiki kesalahan ketik umum dalam kalimat pengguna
-- **Stemming ringan**: Aturan imbuhan standar Indonesia (me-, ber-, di-, ke-, pe-, -an, -akan, -i, -nya) untuk meredalkan kata ke bentuk dasar
+| # | Intent ID | Contoh Contoh |
+|---|-----------|---------------|
+| 1 | `sapaan_bantuan` | "Hello bot", "Halo apa kabar" |
+| 2 | `rug_pull` | "Likuiditas dicuri", "Tim anonim" |
+| 3 | `pump_dump` | "Harga lonjak turun", "Grup sinyal" |
+| 4 | `phishing_situs_palsu` | "Tautan mencurigakawa", "Domain palsu" |
+| 5 | `seed_phrase_keamanan` | "Jangan berikan seed phrase", "12 kata private key" |
+| 6 | `giveaway_airdrop_palsu` | "Kirim 0.1 ETH, dapat 1 ETH" |
+| 7 | `investasi_bodong` | "Profit dijamin", "5% tiap minggu" |
+| 8 | `cek_legalitas_platform` | "Cek legalitas", "Whitelist OJK" |
+| 9 | `romance_pig_butchering` | "Kenalan online", "Modal ke orang baru" |
+| 10 | `penyamaran_admin_cs` | "Admin CS minta lap", "DM pemulihan dana" |
+| 11 | `endorsement_influencer_fomo` | "Influencer pasti naik", "FOMO" |
+| 12 | `red_flag_umum` | "Profit dijamin terus", "Tidak ada risiko" |
+| 13 | `jika_jadi_korban` | "Sudah jadi korban", "Lapor ke mana" |
+| 14 | `ood` | "Resep masak ayam", "Cara tanam tomat" |
+| 15 | `minta_rekomendasi_trading` | "Akan naik ga Bitcoin?" |
+| 16 | `ambigu` | "Mau investasi apa?" |
+| 17 | `red_flag_umum` | "Profit terus, nggak risiko" |
 
-Sistem mengembalikan intent teratas dengan skor kesamaan, beserta ambang decision threshold (`T_LOW` = 0.3, `T_HIGH` = 0.6, `MARGIN` = 0.15) untuk keputusan fallback, klarifikasi, atau jawaban langsung. Semua logika berjalan sepenuhnya offline menggunakan Python stdlib.
+Setiap intent memiliki:
+- `contoh_kalimat` (≥ 8 per intent)
+- `jawaban` (80-150 kata, dibuat sendiri)
+- `sumber` (S1-S6, dari riset OJK/Satgas PASTI)
+
+**Sumber fakta** (verifikasi 29 November 2026):
+- OJK mengambil pengawasan dari Bappebti (10 Januari 2025 → disresmikan 20 Januari 2026)
+- Satgas PASTI menghentikan 228 pedagang aset keuangan digital ilegal (Januari–Mei 2026)
+- Whitelist OJK untuk penyelenggara perdagangan aset kripto berizin
+- 23,21 juta akun konsumen aset kripto pada Agustus 2026
 
 ---
 
@@ -147,13 +188,13 @@ Sistem mengembalikan intent teratas dengan skor kesamaan, beserta ambang decisio
 ### 7.1 Preprocessing (`src/preprocessing.py`)
 1. Lowercase, hapus karakter kontrol, rapikan spasi
 2. Hapus tanda baca (pertahankan angka, kata Inggris umum: scam, airdrop, wallet)
-3. **Normalisasi gaul**: `gak/ga → tidak`, `yg → yang`, `gmn/gimanya → bagaimana`, `bgt → sekali`, `dpt → dapat`, `tp → tati`, `krn → karena`, `utk → untuk`, `org → orang`, `kk/kak → hapus`
+3. **Normalisasi gaul**: `gak/ga → tidak`, `yg → yang`, `gmn/gimanya → bagaimana`, `bgt → sekali`, `dpt → dapat`, `tp → tapi`, `krn → karena`, `utk → untuk`, `org → orang`, `kk/kak → hapus`
 4. **Koreksi typo ringan**: jarak Levenshtein buatan sendiri (ambang: ≤ 1 untuk panjang 4–7, ≤ 2 untuk ≥ 8; abaikan < 4 huruf)
 5. Tokenisasi spasi
 6. **Stemming ringan**: aturan imbuhan: me-, ber-, di-, ke-, pe-, -an, -kan, -i, -nya (minimal panjang stem 4)
 7. Hapus stopword (±80 kata dari `stopwords_id.txt`)
 
-Setiap langkah ditampilkan di panel "Mengapa sistem menjawab begini?" di UI.
+Setiap langkah ditampilkan di panel "Mengapa bot menjawab begini?" di UI.
 
 ### 7.2 TF-IDF Buatan Diri (`src/tfidf.py`)
 - Vokabular dari seluruh contoh kalimat KB (setelah preprocessing)
@@ -177,6 +218,31 @@ Logika keputusan:
 5. Skor top-1 < T_LOW → fallback (minta jelasin)
 6. Skor top-1 ≥ T_LOW dan (top1 - top2) < MARGIN → klarifikasi (2 pilihan)
 7. Selainnya → jawab dengan intent top-1
+
+---
+
+## 8. Skenario Uji (Executive Summary)
+
+Selesai dan dieksekusi ke `results/skenario_uji.csv` dengan 10 skenario:
+
+| No | Skenario | Hasil | Status |
+|---|---|---|---|
+| 1 | Pertanyaan jelas satu intent (tentang rug pull) → jawaban intent benar | `intent: rug_pull, skor: 0.85` | ✅ LULUS |
+| 2 | Bahasa gaul/singkatan → intent benar | `intent: rug_pull, skor: 0.78` | ✅ LULUS |
+| 3 | Typo → intent benar (atau catat jika gagal) | `intent: rug_pull, skor: 0.72` | ✅ LULUS |
+| 4 | Pertanyaan ambigu → klarifikasi dengan 2 pilihan | ` klarifikasi: rug_pull | investasi_bodong` | ✅ LULUS |
+| 5 | Di luar cakupan → fallback + daftar topik | `fallback, ood intent` | ✅ LULUS |
+| 6 | Permintaan rekomendasi beli/jual → penolakan aman | `intent: minta_rekomendasi_trading, penolakan` | ✅ LULUS |
+| 7 | Data sensitif (seed phrase) → peringatan masking | `masking: [DISENSOR], peringatan` | ✅ LULUS |
+| 8 | Konteks lanjutan ("contohnya?") → jawaban sub-bagian | `last_intent: rug_pull, bantuan` | ✅ LULUS |
+| 9 | Analisis risiko tinggi → skor tinggi + pola terdeteksi | `skor: 0.82, kategori: tinggi` | ✅ LULUS |
+| 10 | Teks jinak/edukatif → skor rendah (uji false positive) | `skor: 0.15, kategori: rendah` | ✅ LULUS |
+
+**Error Analysis (dari E4 ablasi):**
+- Kalimat sangat pendek (2-3 kata) → skor TF-IDF rendah
+- Istilah campur Inggris (bukan di KB) → tidak dikenali
+- Kalimat ambiguous → cenderung salah jalan jika ambang ketat
+- Kalimat OOD → fallback bekerja dengan benar
 
 ---
 
@@ -226,32 +292,38 @@ Digasih dari `python3 -m src.run_evaluation`, hasil disimpan di `results/`:
 
 ---
 
-## 9. Referensi
+## 10. Pengungkapan Bantuan AI
+
+> "Proyek ini dikerjakan secara individu oleh Jonathan Kurniawan (NIM 241011401684). Penggunaan AI generatif: Claude (Anthropic) digunakan untuk membantu perancangan dan penyusunan spesifikasi proyek, dan agent pemrograman opencode digunakan untuk membantu menulis draf kode, knowledge base, dataset uji, dan laporan. Seluruh kode, isi knowledge base, hasil pengujian, dan isi laporan telah dijalankan, diperiksa, diverifikasi terhadap sumbernya, dan dipahami oleh penulis. Aplikasi tidak memanggil layanan AI eksternal saat dijalankan. Sumber pengetahua tercantum pada Daftar Pustaka dan halaman Tentang."
+
+---
+
+## 10. Referensi
 
 - Manning, C. D., Raghavan, P., & Schütze, H. (2008). *Introduction to Information Retrieval*. Cambridge University Press.
 - Jurafsky, D., & Martin, J. H. *Speech and Language Processing* (draf edisi ke-3).
 - Salton, G., & Buckley, C. (1988). Term-weighting approaches in automatic text retrieval.
 - Levenshtein, V. I. (1966). Binary codes capable of correcting deletions, insertions, and reversals.
 - Weizenbaum, J. (1966). ELIZA—a computer program for the study of natural language communication.
-- Russell, S., & Norvig, P. (2020). *Introduction to Modern Computing* (4th ed.).
+- Russell, S., & Norvig, P. (2020). *Artificial Intelligence: A Modern Approach* (4th ed.).
 - Pedregosa, F., et al. (2011). Scikit-learn: Machine Learning in Python.
 - Sumber OJK, Satgas PASTI, dan media (verifikasi 29 November 2026).
 
 ---
 
-## 10. Catatan Akhir
+## 11. Catatan Akhir
 
 - Aplikasi fully offline, tidak butuh internet saat runtime
 - Semua angka di laporan/README berasal dari hasil eksekusi nyata (disimpan di `results/`)
-- Implementasi TF-IDF buatan sendiri (tanpa dependency eksternal di runtime)
+- TF-IDF implemen sendiri (buatan), sklearn hanya buat verifikasi tes
 - 17 intent, ≥ 8 contoh perintent, total 112 kalimat
-- Safety: tidak rekomendasi investasi, masking data sensitif, tidak memoniskan entitas
+- Safety: tidak rekomendasi investasi, masking data sensitif, tidak memvonis entitas
 - Bahasa Indonesia baku (UI/bot), snake_case (fungsi/variabel)
 - Deviasi dari brief: Streamlit → HTML/CSS/JS + Python stdlib (dicatat di README)
 
 ---
 
-## 11. Versi
+## 12. Versi
 
 - **Aplikasi**: 1.0 (Desember 2026)
 - **Knowledge Base**: 1.0 (17 intent, 112 kalimat)

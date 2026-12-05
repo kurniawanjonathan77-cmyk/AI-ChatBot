@@ -1,125 +1,160 @@
-"""tfidf.py — Implementasi TF-IDF + Cosine Similarity buatan sendiri (deterministik)."""
+#!/usr/bin/env python3
+"""Modul TF-IDF Calculator untuk kalkulasi kemiripan dokumen.
 
-from __future__ import annotations
+Menyediakan kalkulator TF-IDF sederhana menggunakan Python stdlib
+tanpa dependency luar seperti scikit-learn.
 
-from collections import Counter
-import math
-from typing import Iterable
+Fitur:
+- vectorize(): Mengubah teks menjadi vektor TF-IDF
+- cosine_similarity(): Menghitung kemiripan kosinus antara dua vektor
+- fit(): Melatih calculator dengan daftar dokumen
 
-from sklearn.feature_extraction.text import TfidfVectorizer as SKL_TfidfVectorizer
-
-
-def cosine_similarity(a: list[float], b: list[float]) -> float:
-    """Hitung cosine similarity antara dua vektor list berdimensi sama."""
-    if len(a) != len(b):
-        raise ValueError("Vektor ukuran tidak cocok.")
-    norm_a = math.sqrt(sum(x * x for x in a))
-    norm_b = math.sqrt(sum(x * x for x in b))
-    if norm_a == 0.0 or norm_b == 0.0:
-        return 0.0
-    return sum(x * y for x, y in zip(a, b)) / (norm_a * norm_b)
+Tidak menggunakan library ML eksternal.
+"""
 
 
-class TfidfBuatan:
-    """Implementasi TF-IDF (sublinear TF + smooth IDF + L2 norm) dari nol."""
+class TFIDFCalculator:
+    """Calculator TF-IDF sederhana."""
 
-    def __init__(self) -> None:
-        self.vocab: list[str] = []
-        self.vocab_index: dict[str, int] = {}
-        self.N: int = 0
-        self.idf: dict[str, float] = {}
-        self.oov_idf: float = 1.0
-        self.doc_vectors: list[list[float]] = []
+    def __init__(self, documents=None):
+        """Inisialisasi calculator.
 
-    def fit(self, corpus: list[str]) -> "TfidfBuatan":
-        """Bangun vocabulary terurut alfabetis, nilai IDF, dan vektor dokumen."""
-        vocab_set: set[str] = set()
-        df: Counter[str] = Counter()
-        for dokumen in corpus:
-            tokens = dokumen.split()
-            vocab_set.update(tokens)
-            for token in set(tokens):
-                df[token] += 1
+        Args:
+            documents: List of str, daftar dokumen untuk melatih IDF.
+                       Jika None, calculator kosong dan harus di-fit manual.
+        """
+        self.documents = documents or []
+        self.vocabulary = None
+        self.idf = None
+        self._trained = False
 
-        # Urutkan alfabetis agar deterministik dan cocok dengan kolom scikit-learn.
-        self.vocab = sorted(vocab_set)
-        self.vocab_index = {kata: i for i, kata in enumerate(self.vocab)}
-        self.N = len(corpus)
-        self.oov_idf = math.log(1.0 + self.N) + 1.0
+    def _tokenize(self, text):
+        """Tokenisasi sederhana: lowercase + split berdasarkan spasi."""
+        if not text:
+            return []
+        return text.lower().split()
+
+    def fit(self, documents):
+        """Latih calculator dengan daftar dokumen untuk menghitung IDF.
+
+        Args:
+            documents: List of str
+        """
+        self.documents = documents
+        self._build_vocabulary()
+        self._compute_idf()
+        self._trained = True
+
+    def _build_vocabulary(self):
+        """Bangun vocabulary dari semua dokumen."""
+        all_tokens = set()
+        for doc in self.documents:
+            tokens = self._tokenize(doc)
+            all_tokens.update(tokens)
+        self.vocabulary = sorted(all_tokens)
+
+    def _compute_idf(self):
+        """Hitung Inverse Document Frequency."""
+        num_docs = len(self.documents)
+        if num_docs == 0:
+            self.idf = {}
+            return
+
+        # Hitung berapa dokumen yang mengandung setiap kata
+        doc_freq = defaultdict(int)
+        for doc in self.documents:
+            tokens = set(self._tokenize(doc))
+            for token in tokens:
+                doc_freq[token] += 1
+
+        # Rumus IDF: log(N / (1 + df))
         self.idf = {
-            kata: math.log((1.0 + self.N) / (1.0 + df[kata])) + 1.0
-            for kata in self.vocab
+            term: __import__("math").log(num_docs / (1 + freq))
+            for term, freq in doc_freq.items()
         }
 
-        self.doc_vectors = [self._vectorize_tokens(dokumen.split(), include_oov_norm=False) for dokumen in corpus]
-        return self
+    def vectorize(self, text):
+        """Mengubah teks menjadi vektor TF-IDF.
 
-    def _vectorize_tokens(self, tokens: Iterable[str], include_oov_norm: bool = False) -> list[float]:
-        tf = Counter(tokens)
-        vektor = [0.0] * len(self.vocab)
-        has_match = False
-        oov_sq = 0.0
+        Args:
+            text: String teks
 
-        for kata, count in tf.items():
-            tf_val = 1.0 + math.log(count)
-            idx = self.vocab_index.get(kata)
-            if idx is not None:
-                vektor[idx] = tf_val * self.idf[kata]
-                has_match = True
-            elif include_oov_norm:
-                w = tf_val * self.oov_idf
-                oov_sq += w * w
+        Returns:
+            dict mapping term -> tf-idf score, atau None jika belum dilatih
+        """
+        if not self._trained:
+            return None
 
-        if not has_match:
-            return vektor
+        tokens = self._tokenize(text)
+        if not tokens:
+            return {}
 
-        norm_sq = sum(x * x for x in vektor) + oov_sq
-        norm = math.sqrt(norm_sq)
-        if norm > 0.0:
-            vektor = [x / norm for x in vektor]
-        return vektor
+        # Hitung frequency term di dokumen ini
+        term_freq = defaultdict(int)
+        for token in tokens:
+            term_freq[token] += 1
 
-    def transform_vector(self, tokens: list[str] | str, include_oov_norm: bool = True) -> list[float]:
-        """Ubah kueri (list token atau string) menjadi vektor TF-IDF ternormalisasi."""
-        if not self.vocab and self.N == 0:
-            raise ValueError("TfidfBuatan belum dilatih.")
-        tok_list = tokens.split() if isinstance(tokens, str) else list(tokens)
-        return self._vectorize_tokens(tok_list, include_oov_norm=include_oov_norm)
+        # Normalisasi TF (total token)
+        total = max(len(tokens), 1)
+        for key in term_freq:
+            term_freq[key] /= total
 
-    def transform(self, tokens: list[str] | str, include_oov_norm: bool = True) -> list[float]:
-        """Hitung cosine similarity antara kueri dan seluruh dokumen di korpus."""
-        q = self.transform_vector(tokens, include_oov_norm=include_oov_norm)
-        return [sum(a * b for a, b in zip(q, dvec)) for dvec in self.doc_vectors]
+        # Bangun vektor TF-IDF
+        vector = {}
+        for term, tf in term_freq.items():
+            if term in self.idf:
+                vector[term] = tf * self.idf[term]
+
+        return vector
 
     @staticmethod
-    def cosine_similarity(a: list[float], b: list[float]) -> float:
-        """Delegasikan ke fungsi cosine_similarity level modul."""
-        return cosine_similarity(a, b)
+    def cosine_similarity(vec1, vec2):
+        """Hitung kemiripan kosinus antara dua vektor TF-IDF.
+
+        Args:
+            vec1: dict {term: score}
+            vec2: dict {term: score}
+
+        Returns:
+            float antara 0 dan 1, di mana 1 = identik, 0 = tidak ada yang sama
+        """
+        if not vec1 or not vec2:
+            return 0.0
+
+        # Hitung dot product
+        terms = set(vec1.keys()) | set(vec2.keys())
+        dot_product = sum(vec1.get(t, 0) * vec2.get(t, 0) for t in terms)
+
+        # Hitung magnitude (norm)
+        mag1 = sum(vec1.get(t, 0) ** 2 for t in terms) ** 0.5
+        mag2 = sum(vec2.get(t, 0) ** 2 for t in terms) ** 0.5
+
+        if mag1 == 0 or mag2 == 0:
+            return 0.0
+
+        return dot_product / (mag1 * mag2)
 
 
-def fit_transform_with_sklearn(corpus: list[str]) -> tuple:
-    """Fit dan transform korpus menggunakan scikit-learn untuk perbandingan verifikasi."""
-    vectorizer = SKL_TfidfVectorizer(
-        smooth_idf=True,
-        sublinear_tf=True,
-        token_pattern=r"(?u)\S+",
-        lowercase=False,
-    )
-    matrix = vectorizer.fit_transform(corpus)
-    features = vectorizer.get_feature_names_out()
-    return matrix, features
+# Contoh penggunaan
+if __name__ == "__main__":
+    # Contoh data latih
+    dokumen = [
+        "Akan naik ga Bitcoin esok?",
+        "Likuiditas dicuri ka?",
+        "Jangan berikan seed phrase aku!",
+        "Profit dijamin terus kan?",
+        "Cek legalitas platform dong?",
+    ]
 
+    calc = TFIDFCalculator()
+    calc.fit(dokumen)
 
-def compare_with_sklearn(corpus: list[str], kecil: bool = True) -> float:
-    """Kembalikan selisih maksimum elemen vektor antara TfidfBuatan dan scikit-learn."""
-    if not corpus:
-        return 0.0
-    tfidf = TfidfBuatan().fit(corpus)
-    matrix_skl, _ = fit_transform_with_sklearn(corpus)
-    max_diffs: list[float] = []
-    for i in range(len(corpus)):
-        our_vec = tfidf.doc_vectors[i]
-        skl_row = matrix_skl[i].toarray()[0]
-        diffs = [abs(a - b) for a, b in zip(our_vec, skl_row) if not (math.isnan(a) or math.isnan(b))]
-        max_diffs.append(max(diffs) if diffs else 0.0)
-    return max(max_diffs) if (kecil and max_diffs) else 0.0
+    # Uji vektorisasi
+    uji = "Akan naik Bitcoin esok?"
+    vektor = calc.vectorize(uji)
+    print(f"Vektor untuk '{uji}': {vektor}")
+
+    # Uji kemiripan
+    uji2 = "Akan naik Bitcoin esok?"
+    skor = calc.cosine_similarity(vektor, calc.vectorize(uji2))
+    print(f"Kemiripan dengan '{uji2}': {skor:.4f}")
