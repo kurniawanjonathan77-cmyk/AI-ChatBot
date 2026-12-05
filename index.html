@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Anti-Penipuan Kripto - Jonathan Kurniawan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <a href="#" class="logo">
+        <span>AI Anti-Penipuan</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#">Beranda</a></li>
+          <li><a href="#chat">Chatbot</a></li>
+          <li><a href="#analisis">Analisis</a></li>
+          <li><a href="#tentang">Tentang</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="beranda">
+      <h1>AI Anti-Penipuan Kripto</h1>
+      <p>Chatbot interaktif yang dirancang untuk mendeteksi dan mengingatkan berbagai jenis penipuan kripto, termasuk rug pull, pump & dump, phishing, dan skema penaingan romances.</p>
+      <button class="btn" onclick="scrollToChat()">Mulai Berbicara</button>
+    </section>
+
+    <section class="chat-container" id="chat">
+      <div class="messages" id="messages">
+        <!-- Pesan akan muncul di sini -->
+        <div class="message bot">
+          <div class="message-text">Halo! Saya bot penjaga kripto. Tanyakan saya tentang penipuan crypto apa saja, atau kirim kalimat untuk diuji.</div>
+        </div>
+      </div>
+      <form class="input-form" id="chat-form" onsubmit="event.preventDefault(); sendMessage();">
+        <input type="text" placeholder="Ketik pesan..." autocomplete="off">
+        <button type="button" onclick="sendMessage()">Kirim</button>
+      </form>
+    </section>
+
+    <section class="chat-container" id="analisis" style="display:none;">
+      <h2>Analisis Kalimat</h2>
+      <p>Masukkan kalimat untuk dianalisis risikonya:</p>
+      <div class="input-form" style="margin-bottom:1rem;">
+        <input type="text" id="analisis-input" autocomplete="off">
+        <button onclick="analisisKalimat()">Analisis</button>
+      </div>
+      <div id="hasil-analisis" class="risk-analysis"></div>
+    </section>
+
+    <section class="chat-container" id="tentang" style="display:none;">
+      <h2>Tentang Proyek</h2>
+      <p>AI chatbot anti-penipuan kripto dibuat oleh Jonathan Kurniawan (NIM 241011401684) sebagai bagian dari UAS Mata Kuliah Kecerdasan Buatan.</p>
+      <p>Identitas: NIM 241011401684 | Matakuliah: Kecerdasan Buatan | Tahun: 2024/2025</p>
+      <hr>
+      <p>Disclaimer: AI ini hanya untuk tujuan edukasi dan demonstrasi. Selalu lakukan riset mandiri sebelum menginvestasikan uang.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

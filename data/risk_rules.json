@@ -1,0 +1,107 @@
+{
+  "rules": [
+    {
+      "id": "R01",
+      "name": "profit_terdapat",
+      "pattern": ["profit", "5%", "tiap minggu", "dijamin", "mingguan", "bulanan", "harian"],
+      "weight": 0.9,
+      "explanation": "Jaminan profit terus atau return tetap adalah hallmark penipuan kripto.",
+      "action": "warning"
+    },
+    {
+      "id": "R02",
+      "name": "klaim_dijamin",
+      "pattern": ["dijamin", "pasti untung", "tanpa risiko", "bebas rugi", "jaminan"],
+      "weight": 0.95,
+      "explanation": "Klaim 'dijamin untung' tanpa risiko adalah indikator penipuan.",
+      "action": "warning"
+    },
+    {
+      "id": "R03",
+      "name": "tekanan_waktu",
+      "pattern": ["slot terbatas", "hari ini saja", "segera", "sekarang juga", "aktbaran waktu"],
+      "weight": 0.6,
+      "explanation": "Teks memakai takaran waktu untuk mendorong victim segera bertindak.",
+      "action": "warning"
+    },
+    {
+      "id": "R04",
+      "name": "referral_rekrut",
+      "pattern": ["rekrut", "bonus", "member-get-member", "undangan grup VIP", "hubungi admin WA"],
+      "weight": 0.85,
+      "explanation": "Skema rekrut anggota baru dengan janji bonus adalah pola piramida/penny stock.",
+      "action": "warning"
+    },
+    {
+      "id": "R05",
+      "name": "seed_phrase_request",
+      "pattern": ["seed phrase", "private key", "12 kata", "12 kata kunci", "kata sandi", "password", "OTP"],
+      "weight": 1.0,
+      "explanation": "Permintaan seed phrase atau private key adalah risiko sangat tinggi — akun akan dicuri total.",
+      "action": "critical"
+    },
+    {
+      "id": "R06",
+      "name": "transfer_ke_rekening_pribadi",
+      "pattern": ["transfer ke rekening", "ke dompet orang", "kirim uang ke", "transfer dana ke"],
+      "weight": 0.9,
+      "explanation": "Permintaan transfer uang ke rekening pribadi/dompet orang bukan saluran resmi.",
+      "action": "warning"
+    },
+    {
+      "id": "R07",
+      "name": "izin_luar_negeri",
+      "pattern": ["izin luar negeri", "sedang proses izin", "belum terdaftar OJK", "asing"],
+      "weight": 0.7,
+      "explanation": "Proyek yang masih 'sedang izin' sering jadi sasaran regulasi ditinggal atau penipuan.",
+      "action": "info"
+    },
+    {
+      "id": "R08",
+      "name": "modal_kecil_hasil_besar",
+      "pattern": ["modal kecil", "hasil besar", "profit cepat", "uang cepat"],
+      "weight": 0.75,
+      "explanation": "Janji modal kecil menghasilkan hasil besar pasti adalah pola ponzi/skema piramida.",
+      "action": "warning"
+    },
+    {
+      "id": "R09",
+      "name": "grup_privat",
+      "pattern": ["grup VIP", "club privat", "hubungi admin via WA", "club exclusive"],
+      "weight": 0.65,
+      "explanation": "Ajakan bergabung grup privat yang tidak terverifikasi berpotensi pyramid scheme.",
+      "action": "warning"
+    },
+    {
+      "id": "R10",
+      "name": "endorsement_influencer",
+      "pattern": ["influencer", "pasti naik", "FOMO", "koin ini naik", "rekomendasi influencer"],
+      "weight": 0.55,
+      "explanation": "Endorsement influencer tidak menjamin keberhasilan investasi. Basis untuk risiko tinggi.",
+      "action": "info"
+    },
+    {
+      "id": "R11",
+      "name": "tautan_aneh",
+      "pattern": ["tautan pemendek", "URL aneh", "domain mirip", "salah satu huruf", "link curig"],
+      "weight": 0.7,
+      "explanation": "Tautan pendek atau domain yang mirip merk umum bisa berupa phishing/situs palsu.",
+      "action": "warning"
+    },
+    {
+      "id": "R12",
+      "name": "rahasia_jakpat",
+      "pattern": ["jangan bilang siapa", "rahasia", "tidak ke orang", "hanya kita"],
+      "weight": 0.85,
+      "explanation": "Teks minta korban untuk menyembunyikan informasi dari orang lain, inklusi dari keluarga/polis.",
+      "action": "critical"
+    }
+  ],
+  "formula": "skor = 1 - Π(1 - bobot_i) untuk aturan terpicu (noisy-OR)",
+  "kategori": {
+    "tinggi": "skor ≥ 0.65",
+    "sedang": "skor 0.3 – 0.64", 
+    "rendah": "skor < 0.3"
+  },
+  "catatan_wajib": "Ini indikasi berdasarkan pola teks, bukan vonis bahwa penawaran ini pasti penipuan atau pasti sah."
+}

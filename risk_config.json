@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "created": "2024-2025",
+  "architecture": "html-css-js-python-stdlib",
+  "intent_detection": {
+    "engine": "TF-IDF + cosine similarity + keyword rules (buatan sendiri, offline)",
+    "offline": true,
+    "no_external_ai": true,
+    "offline_caption": "Semua logika intent, preprocessing, TF-IDF diimplementasikan sendiri menggunakan Python stdlib. Tidak ada pemanggilan API LLM atau eksternal saat runtime."
+  },
+  "safety": {
+    "no_investment_advice": "Bot menolak rekomendasi beli/jual/prediksi harga. Arahkan ke edukasi saja.",
+    "sensitive_data_masking": "Jika mendeteksi seed phrase/private key, bot masking ke [DISENSOR] dan mengingatkan pengguna tidak memberikannya kepada siapa pun.",
+    "no_false_accusation": "Bot tidak memvonis entitas/koin tertentu sebagai penipu. Cara memeriksa via whitelist OJK/kanal lapor."
+  },
+  "disclaimer": "AI ini hanya untuk tujuan edukasi dan demonstrasi. Selalu lakukan riset mandiri sebelum menginvestasikan uang.",
+  "ai_disclosure": "Aplikasi tidak memanggil layanan AI eksternal saat dijalankan. Knowledge base terstruktur dari riset OJK/Satgas PASTI.",
+  "architecture": {
+    "frontend": "index.html + style.css + script.js, dipayang di browser localhost:8080",
+    "backend": "python app.py menggunakan http.server + socketserver stdlib, port 8080",
+    "deviation_from_brief": "Brief mewajibkan Streamlit, namun tim memilih arsitektur HTML/CSS/JS + backend Python stdlib untuk fleksibilitas dan tanpa dependency bel. Deviasi dicatat di README dan laporan."
+  }
+}
