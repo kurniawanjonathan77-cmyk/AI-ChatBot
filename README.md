@@ -1,19 +1,19 @@
 # UAS Kecerdasan Buatan: AI Chatbot Anti-Penipuan Kripto
 
-**NIM:** 241011401684 | **Nama:** Jonathan Kurniawan | **Program Studi:** Ilmu Komputer | **Universitas:** Universitas Pamulang
+**NIM:** 241011401684 | **Nama:** Jonathan Kurniawan | **Program Studi:** Teknik Informatika | **Universitas:** Universitas Pamulang
 
 ---
 
 ## 1. Identitas Proyek
 
-Proyek ini dibuat sesuai identitas pengguna:
+Identitas pengembang:
 
 - **Nama:** Jonathan Kurniawan
 - **NIM:** 241011401684
 - **Kelas:** 05TPLP028
-- **Program Studi:** Ilmu Komputer
+- **Program Studi:** Teknik Informatika
 - **Mata Kuliah:** Kecerdasan Buatan
-- **Tahun Akademik:** 2024/2025
+- **Tahun Akademik:** 2026/2027 (Semester 5)
 
 ---
 
@@ -51,8 +51,8 @@ Kecerdasan_Buatan/
 
 ### Chatbot (Intent Detection)
 - **14 intent** terdeteksi: `sapaan_bantuan`, `minta_rekomendasi_trading`, `rug_pull`, `pump_dump`, `phishing_situs_palsu`, `seed_phrase_keamanan`, `giveaway_airdrop_palsu`, `investasi_bodong`, `cek_legalitas_platform`, `romance_pig_butchering`, `penyamaran_admin_cs`, `endorsement_influencer_fomo`, `red_flag_umum`, `jika_jadi_korban`
-- **TF-IDF + cosine similarity** implementasi sendiri (standar library tanpa runtime dependency)
-- **Pattern rules** untuk deteksi kasus khusus (seed phrase, rug pull, giveaway, dan sebagainya)
+- **TF-IDF + cosine similarity** implementasi sendiri (perhitungan TF-IDF dan cosine similarity ditulis dari nol; scikit-learn tidak dipakai untuk menghitung jawaban)
+- **Aturan regex (pattern rules)** untuk kasus khusus: penolakan permintaan prediksi/rekomendasi trading, deteksi pertanyaan lanjutan (contoh, langkah, sumber, tanda bahaya, pencegahan), dan deteksi data sensitif (seed phrase, private key, OTP)
 - **Fallback** ketika skor < `T_LOW` (0.16 default): "Maaf, saya belum mengerti..."
 - **Klarifikasi** ketika selisih skor top-1 dan top-2 < `MARGIN` (0.04 default)
 
@@ -67,7 +67,7 @@ Kecerdasan_Buatan/
 - **Data sensitif masking**: Jika mendeteksi seed phrase/private key → masking ke `[DISENSOR]` + peringatan
 - **Tidak memoniskan entitas**: Bukan menyebut nama koin/platform sebagai penipu
 - **Disclaimer**: *"Indikasi berdasarkan pola teks, bukan rekomendasi investasi. Selalu lakukan riset mandiri sebelum menginvestasikan uang."*
-- **Tidak ada jaringan saat runtime**: Semua logika offline, stdlib saja
+- **Tidak ada jaringan saat runtime**: Semua logika berjalan offline tanpa API eksternal. Server memakai Python standard library, dan `scikit-learn` harus terpasang karena diimpor oleh `src/tfidf.py`
 
 ### UI / UX
 - **5 halaman**: Beranda, Chatbot, Analisis, Pengujian, Tentang
@@ -80,15 +80,14 @@ Kecerdasan_Buatan/
 ## 4. Requirements
 
 ```
-# Runtime aplikasi (app.py + server): Python 3 standard library
-#   (http.server, json, pathlib, threading, urllib)
-
-# Pengembangan/pengujian:
-scikit-learn   # dipakai src/tfidf.py sebagai pembanding implementasi TF-IDF dan di tests
+Python 3 (diuji pada Python 3.12)
+scikit-learn   # WAJIB terpasang: diimpor di src/tfidf.py (fungsi pembanding compare_with_sklearn) dan dipakai di tes
 pytest         # menjalankan tes unit
 ```
 
-Catatan: `scikit-learn` diimpor oleh `src/tfidf.py` (fungsi pembanding `compare_with_sklearn`), sehingga perlu terpasang saat menjalankan tes. Server `app.py` sendiri memakai standard library Python.
+Instalasi: `pip install -r requirements.txt`.
+
+Catatan: `scikit-learn` diimpor di bagian atas `src/tfidf.py`, sehingga paket ini harus terpasang agar `app.py` dapat dijalankan. Perhitungan TF-IDF untuk menjawab pengguna tetap memakai implementasi sendiri (`TfidfBuatan`); scikit-learn hanya dipakai sebagai pembanding hasil di tes. Selain itu, server `app.py` memakai standard library Python (`http.server`, `json`, `pathlib`, `threading`, `urllib`).
 
 ---
 
@@ -96,7 +95,7 @@ Catatan: `scikit-learn` diimpor oleh `src/tfidf.py` (fungsi pembanding `compare_
 
 ### 5.1 Menjalankan Server (Backend)
 ```bash
-cd /home/nathan/Documents/Kecerdasan_Buatan
+cd Kecerdasan_Buatan   # folder project hasil ekstrak
 python3 app.py
 ```
 
@@ -130,15 +129,15 @@ Evaluasi dev set dijalankan dari halaman **Pengujian** di UI (atau `GET /api/eva
 
 ## 6. Knowledge Base
 
-Sistem mendeteksi **14 intent** (lihat `data/intents.json`, total 141 contoh kalimat) yang dimuat oleh `src/knowledge_base.py`, melalui kombinasi rule-based patterns dan TF-IDF similarity yang diimplementasikan sendiri. Pendekatan yang digunakan:
+Sistem mendeteksi **14 intent** (lihat `data/intents.json`, total 141 contoh kalimat) yang dimuat oleh `src/knowledge_base.py`, melalui kombinasi aturan regex dan TF-IDF similarity yang diimplementasikan sendiri. Pendekatan yang digunakan:
 
-- **Rule-based patterns**: Kata kunci khusus untuk setiap intent (seperti `rug_pull`, `seed_phrase`, `giveaway`, `profit dijamin`, dsb.) yang terdefinisi dalam kode Python (`src/preprocessing.py` dan `src/dialog.py`)
-- **TF-IDF cosine similarity**: Vokabular dibangun dari seluruh kalimat contoh setelah pra-pemrosesan, dengan formula TF-IDF yang diimplementasikan dari scratch (tanpa library eksternal di runtime)
+- **Aturan regex**: pola untuk penolakan rekomendasi/prediksi harga (`src/dialog.py`), deteksi pertanyaan lanjutan (`src/dialog.py`), deteksi data sensitif dan aturan red-flag (`src/safety.py`). Pengenalan topik utama dilakukan oleh TF-IDF, bukan oleh kata kunci per intent
+- **TF-IDF cosine similarity**: Vokabular dibangun dari seluruh kalimat contoh setelah pra-pemrosesan, dengan formula TF-IDF yang diimplementasikan dari scratch (tanpa library TF-IDF untuk menghitung jawaban)
 - **Normalisasi gaul**: Memetakan variasi bahasa gaul ke bentuk baku (`gak` → `tidak`, `ga` → `tidak`, `yg` → `yang`, `gmn/gimanya` → `bagaimana`, `bgt` → `sekali`, `dpt` → `dapat`, `tp` → `tapi`, `krn` → `karena`, `utk` → `untuk`, `org` → `orang`)
 - **Koreksi typo ringan**: Menggunakan jarak Levenshtein untuk mendeteksi dan memperbaiki kesalahan ketik umum dalam kalimat pengguna
 - **Stemming ringan**: Aturan imbuhan standar Indonesia (me-, ber-, di-, ke-, pe-, -an, -akan, -i, -nya) untuk mereduksi kata ke bentuk dasar
 
-Sistem mengembalikan intent teratas dengan skor kesamaan, beserta ambang keputusan (`T_LOW` = 0.16, `T_HIGH` = 0.24, `MARGIN` = 0.04) untuk keputusan fallback, klarifikasi, atau jawaban langsung. Semua logika berjalan sepenuhnya offline menggunakan Python stdlib.
+Sistem mengembalikan intent teratas dengan skor kesamaan, beserta ambang keputusan (`T_LOW` = 0.16, `T_HIGH` = 0.24, `MARGIN` = 0.04) untuk keputusan fallback, klarifikasi, atau jawaban langsung. Semua logika berjalan offline tanpa API eksternal.
 
 ---
 
@@ -158,7 +157,7 @@ Sistem mengembalikan intent teratas dengan skor kesamaan, beserta ambang keputus
 - TF: `1 + log(tf)` jika `tf > 0`, selain itu 0
 - IDF: `log((1 + N) / (1 + df)) + 1` (smoothed)
 - Vektor L2-normalisasi
-- Menyediakan kelas `TfidfBuatan`, fungsi `cosine_similarity`, dan `compare_with_sklearn` untuk membandingkan hasil dengan `scikit-learn` (dipakai di tes, bukan runtime)
+- Menyediakan kelas `TfidfBuatan`, fungsi `cosine_similarity`, dan `compare_with_sklearn` untuk membandingkan hasil dengan `scikit-learn` (sebagai pembanding di tes; modul ini tetap mengimpor scikit-learn sehingga paketnya harus terpasang)
 
 ### 7.3 Dialog Manager (`src/dialog.py`)
 Parameter default (dapat diubah lewat slider UI atau `POST /api/config`):
@@ -186,11 +185,13 @@ Data `dev_set.csv` (38 kalimat): normal 12, gaul 15, typo 3, ambigu 2, OOD 6.
 Dengan ambang default (`T_HIGH` = 0.24, `T_LOW` = 0.16, `MARGIN` = 0.04):
 
 - **E1. Pengenalan intent (in-domain)**: 30/30 benar (100%)
-- **E2. Kebijakan keputusan**: OOD → fallback 6/6 (100%); ambigu → klarifikasi valid 2/2 (100%)
+- **E2. Kebijakan keputusan**: OOD → fallback 6/6 (100%); ambigu → 2/2 ditangani sesuai harapan (1 klarifikasi, 1 jawaban dengan intent yang dapat diterima)
 - **E3. Sensitivitas ambang**: ambang dapat diubah via slider UI atau `POST /api/config` (mis. `T_LOW` lebih tinggi → lebih sering fallback; lebih rendah → lebih sering menjawab langsung)
-- **E4. Ablasi preprocessing**: normalisasi gaul, koreksi typo Levenshtein, dan stemming ringan di `src/preprocessing.py` memengaruhi hasil deteksi intent
+- **E4. Preprocessing**: normalisasi gaul, koreksi typo Levenshtein, dan stemming ringan di `src/preprocessing.py` dapat diamati lewat jejak pra-pemrosesan pada setiap jawaban di UI. Belum ada angka ablasi terpisah
 
 Catatan: angka di atas dihasilkan langsung oleh implementasi saat ini; jalankan ulang lewat halaman Pengujian untuk memverifikasi.
+
+Keterbatasan: `dev_set.csv` hanya 38 kalimat dan dibuat oleh pengembang. Tidak ada kalimat dev set yang identik dengan contoh kalimat di knowledge base, tetapi ukurannya kecil sehingga hasil 100% ini adalah evaluasi awal, bukan bukti kemampuan generalisasi.
 
 ---
 
@@ -200,7 +201,7 @@ Catatan: angka di atas dihasilkan langsung oleh implementasi saat ini; jalankan 
 python3 -m pytest -q
 ```
 
-- Tes otomatis: `tests/test_kecerdasan_buatan.py`
+- Tes otomatis: `tests/test_kecerdasan_buatan.py` (4 fungsi tes, semuanya lulus)
 - Evaluasi dev set: halaman **Pengujian** di UI atau `GET /api/evaluate`
 
 ---
@@ -220,13 +221,13 @@ python3 -m pytest -q
 
 ## 11. Catatan Akhir
 
-- Aplikasi fully offline, tidak butuh internet saat runtime
+- Aplikasi berjalan offline, tidak butuh internet saat runtime
 - Angka pada evaluasi berasal dari eksekusi nyata terhadap `data/dev_set.csv`
-- Implementasi TF-IDF buatan sendiri (tanpa dependency eksternal di runtime)
+- Implementasi TF-IDF buatan sendiri (scikit-learn hanya sebagai pembanding, tetapi harus terpasang)
 - 14 intent, total 141 contoh kalimat
 - Safety: tidak rekomendasi investasi, masking data sensitif, tidak memoniskan entitas
 - Bahasa Indonesia baku (UI/bot), snake_case (fungsi/variabel)
-- Deviasi dari brief: Streamlit → HTML/CSS/JS + Python stdlib (dicatat di README)
+- Antarmuka memakai HTML/CSS/JS dengan backend Python `http.server`, bukan Streamlit
 
 ---
 
